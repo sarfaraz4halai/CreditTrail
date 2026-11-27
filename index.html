@@ -1008,6 +1008,8 @@ async function cloudInit() {
     A.onAuthStateChanged(auth, async u => {
       const first = !cloudUser && u;
       cloudUser = u; cloudState = u ? 'idle' : 'off';
+      if (first) toast('Signed in as ' + (u.email || u.displayName || 'Google user') + '. Checking backup…');
+      if (view === 'settings' || view === 'home' || view === 'onboarding') render();
       if (first && !S._cloudChecked) await cloudReconcile();
       if (view === 'settings' || view === 'home' || view === 'onboarding') render();
     });
@@ -1038,7 +1040,7 @@ async function cloudPush() {
     const w = fb.F.setDoc(cloudDoc(), { data: packKhata(), updatedAt: t, customers: S.customers.length, entries: S.entries.length, shop: S.settings.shop || '' });
     if (!navigator.onLine) { cloudState = 'queued'; w.then(() => { S.syncedAt = t; cloudState = 'idle'; _save(); refreshCloudUI(); }); refreshCloudUI(); return; }
     await w; S.syncedAt = t; cloudState = 'idle'; _save();
-  } catch (e) { console.error(e); cloudState = 'error'; }
+  } catch (e) { console.error(e); cloudState = 'error'; cloudFail(e); }
   refreshCloudUI();
 }
 function cloudSoon() { if (cloudUser) { clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 1500); } }
@@ -1046,7 +1048,7 @@ function cloudSoon() { if (cloudUser) { clearTimeout(cloudTimer); cloudTimer = s
 async function cloudReconcile() {
   S._cloudChecked = true;
   try {
-    const snap = await fb.F.getDoc(cloudDoc());
+    const snap = await Promise.race([fb.F.getDocFromServer(cloudDoc()), new Promise((_, r) => setTimeout(() => r({ code: 'timeout' }), 12000))]);
     const hasLocal = S.onboarded && (S.customers.length || S.entries.length);
     if (!snap.exists()) { if (S.onboarded) await cloudPush(); else toast('Signed in. No old khata found, so let\'s set up a new one.'); return; }
     const c = snap.data();
@@ -1054,7 +1056,13 @@ async function cloudReconcile() {
     if (S.syncedAt && S.syncedAt >= c.updatedAt) return cloudPush();
     if (confirm(`Found your backup${c.shop ? ' for ' + c.shop : ''} from ${ago(c.updatedAt)}: ${c.customers} customers, ${c.entries} entries.\n\nOK = restore it on this phone\nCancel = keep this phone's khata and back it up instead`)) cloudRestore(c, true);
     else await cloudPush();
-  } catch (e) { console.error(e); cloudState = 'error'; refreshCloudUI(); }
+  } catch (e) { console.error(e); cloudState = 'error'; S._cloudChecked = false; cloudFail(e); refreshCloudUI(); }
+}
+function cloudFail(e) {
+  const c = (e && (e.code || e.message)) || '';
+  toast(/permission-denied/.test(c) ? 'Signed in, but backup is blocked. In Firebase → Firestore → Rules, paste the rules and Publish.'
+    : /not-found|does not exist|timeout|unavailable|failed-precondition/.test(c) ? 'Signed in, but backup database is not ready. In Firebase, create the Firestore database (default), then reload.'
+    : 'Signed in, but backup failed: ' + c);
 }
 async function cloudRestoreNow() {
   if (!cloudUser) return;

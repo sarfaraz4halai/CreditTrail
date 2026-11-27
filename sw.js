@@ -1,5 +1,5 @@
 // Baaki Book service worker: offline shell + daily nudge notifications.
-const SHELL = 'vk-shell-v8';
+const SHELL = 'vk-shell-v9';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'])).then(() => self.skipWaiting()));
 });
