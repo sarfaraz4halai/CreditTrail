@@ -1016,12 +1016,14 @@ async function cloudInit() {
 async function cloudSignIn() {
   if (!cloudOn()) return toast('Cloud backup is not set up yet');
   if (!navigator.onLine) return toast('Connect to the internet to sign in');
+  if (location.protocol !== 'https:') return toast('Google sign-in works only on your live https link (Vercel), not on a file or local copy');
+  toast('Opening Google sign-in…');
   try {
     const { auth, A } = await loadFirebase();
     const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
     try { await A.signInWithPopup(auth, p); }
-    catch (e) { if (/popup-blocked|operation-not-supported/.test(e.code || '')) return A.signInWithRedirect(auth, p); if (!/popup-closed|cancelled-popup/.test(e.code || '')) throw e; }
-  } catch (e) { console.error(e); toast('Sign-in failed: ' + (e.code || e.message)); }
+    catch (e) { if (/popup-blocked|operation-not-supported/.test(e.code || '')) { toast('Popup blocked, switching to full-page sign-in…'); return await A.signInWithRedirect(auth, p); } if (!/popup-closed|cancelled-popup/.test(e.code || '')) throw e; }
+  } catch (e) { console.error(e); toast(/unauthorized-domain/.test(e.code || '') ? 'Add this web address in Firebase → Authentication → Settings → Authorized domains' : /configuration-not-found|operation-not-allowed/.test(e.code || '') ? 'Turn on Google in Firebase → Authentication → Sign-in method' : 'Sign-in failed: ' + (e.code || e.message)); }
 }
 async function cloudSignOut() {
   if (!confirm('Sign out? Your khata stays on this phone and in your backup.')) return;
