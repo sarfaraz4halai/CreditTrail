@@ -8,62 +8,147 @@
 <meta name="theme-color" content="#0f7b4a">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef2ef;color:#14281d;display:flex;justify-content:center}
-  .phone{width:100%;max-width:440px;min-height:100vh;background:#fafcfb;position:relative;padding-bottom:40px}
-  header{background:#0f7b4a;color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
-  header h1{font-size:20px}
-  header small{opacity:.85;display:block;font-size:12px}
-  .icon-btn{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+  :root{--g:#0f7b4a;--g2:#e2f3ea;--btn:#0f7b4a;--red:#c8352b;--redbtn:#cf3a2e;--red2:#fdebe9;--owe:#c0322a;--ink:#12201a;--mute:#5f7068;--line:#e4eae6;--bg:#f0f4f1;--bg2:#e2e9e5;--card:#fff;--field:#fff;--fline:#d8e1db;--soft:#f6f9f7;--amber:#f2b400;--warn-bg:#fff6dc;--info-bg:#e6f0fd;--dock:rgba(255,255,255,.86);--ring:rgba(15,123,74,.16);--sh:0 1px 2px rgba(14,40,28,.05),0 10px 26px -8px rgba(14,40,28,.14);color-scheme:light dark}
+  @media(prefers-color-scheme:dark){:root{--g:#4fd69a;--g2:#143627;--btn:#138a58;--red:#ff8379;--redbtn:#d4433a;--red2:#3b1c1a;--owe:#ff8a80;--ink:#e8f1ec;--mute:#93a79c;--line:#22322a;--bg:#0b130f;--bg2:#060b08;--card:#131f19;--field:#0e1813;--fline:#2b3d33;--soft:#101b15;--warn-bg:#3a3014;--info-bg:#15283f;--dock:rgba(19,31,25,.86);--ring:rgba(79,214,154,.22);--sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -8px rgba(0,0,0,.55)}.av{background:hsl(var(--h) 35% 21%)!important;color:hsl(var(--h) 70% 80%)!important}}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",sans-serif;background:var(--bg2);color:var(--ink);display:flex;justify-content:center;-webkit-font-smoothing:antialiased;line-height:1.4}
+  .phone{width:100%;max-width:440px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:124px;box-shadow:0 0 0 1px var(--line)}
+  header{position:relative;overflow:hidden;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:0 0 32px 32px;background:radial-gradient(120% 100% at 100% 0%,rgba(255,255,255,.18),transparent 55%),radial-gradient(80% 90% at 0% 110%,rgba(0,0,0,.22),transparent 60%),linear-gradient(150deg,#0b6a42,#0f7b4a 55%,#14935b)}
+  .phone:has(.sum) header{padding-bottom:68px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+  .logo svg{width:22px;height:22px}
+  header h1{font-size:19px;font-weight:800;letter-spacing:-.3px;line-height:1.15}
+  header small{display:block;opacity:.85;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+  .icon-btn{width:40px;height:40px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:50%;cursor:pointer}
   main{padding:16px}
-  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:14px}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
-  .stat{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  .stat b{display:block;font-size:18px}
-  .stat span{font-size:11px;color:#5b6b62}
-  .big{font-size:30px;font-weight:700;color:#b3261e}
-  .green{color:#0f7b4a}
-  .mic-wrap{text-align:center;margin:8px 0 14px}
-  .mic{width:110px;height:110px;border-radius:50%;border:0;background:#0f7b4a;color:#fff;font-size:44px;cursor:pointer;box-shadow:0 6px 18px rgba(15,123,74,.4);transition:.2s}
-  .mic.on{background:#b3261e;animation:pulse 1s infinite}
-  @keyframes pulse{50%{transform:scale(1.07)}}
-  .hint{font-size:12px;color:#5b6b62;margin-top:8px}
-  .row{display:flex;gap:8px;align-items:center}
-  input,select,textarea{width:100%;padding:11px;border:1px solid #cfd8d3;border-radius:10px;font-size:15px;background:#fff;font-family:inherit}
-  textarea{min-height:110px}
-  label{font-size:12px;color:#5b6b62;display:block;margin:10px 0 4px}
-  .btn{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;cursor:pointer;background:#0f7b4a;color:#fff;width:100%;text-align:center;text-decoration:none;display:block}
-  .btn.light{background:#e3efe8;color:#0f7b4a}
-  .btn.wa{background:#25d366}
-  .btn.small{width:auto;padding:10px 14px;font-size:14px}
-  .list .item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf1ee;cursor:pointer}
+  .card{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--sh);margin-bottom:14px;border:1px solid var(--line)}
+  .big{font-size:38px;font-weight:800;color:var(--owe);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .green{color:var(--g)}
+  @keyframes pulse{50%{transform:scale(1.03)}}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(207,58,46,.5)}100%{box-shadow:0 0 0 16px rgba(207,58,46,0)}}
+  @keyframes up{from{transform:translateY(40px);opacity:.6}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}}
+  .hint{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.5}
+  .row{display:flex;gap:10px;align-items:center}
+  input,select,textarea{width:100%;height:52px;padding:0 15px;border:1.5px solid var(--fline);border-radius:14px;font-size:16px;background:var(--field);font-family:inherit;color:var(--ink);transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+  input[type=checkbox],input[type=radio]{height:auto;width:auto;-webkit-appearance:auto;appearance:auto;accent-color:var(--g)}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 17px) 23px;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px var(--ring)}
+  input::placeholder,textarea::placeholder{color:var(--mute);opacity:.6}
+  textarea{min-height:120px;height:auto;padding:13px 15px;line-height:1.5}
+  label{font-size:13px;font-weight:600;color:var(--mute);display:block;margin:18px 0 7px}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+  .btn{border:0;border-radius:16px;height:52px;padding:0 16px;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--btn);color:#fff;width:100%;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 18px -8px rgba(15,123,74,.6),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .1s,filter .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.light{background:var(--g2);color:var(--g);box-shadow:none}
+  .btn.wa{background:#148f45;box-shadow:0 8px 18px -8px rgba(20,143,69,.6)}
+  .btn.red{background:var(--redbtn);box-shadow:0 8px 18px -8px rgba(207,58,46,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+  .btn.small{width:auto;height:40px;padding:0 14px;font-size:14px;border-radius:12px}
+  .btn.big2{height:56px;font-size:16.5px}
+  .btn.on{background:var(--redbtn);color:#fff;animation:pulse 1s infinite}
+  .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.2px;background:hsl(var(--h) 55% 90%);color:hsl(var(--h) 60% 24%)}
+  .av.xl{width:76px;height:76px;font-size:27px;margin:0 auto}
+  .list .item{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:12px;transition:background .15s}
+  .list .item:active{background:var(--soft)}
   .list .item:last-child{border-bottom:0}
-  .pill{font-size:11px;padding:3px 8px;border-radius:20px;background:#fde7e5;color:#b3261e;margin-left:6px}
-  .pill.ok{background:#e3efe8;color:#0f7b4a}
-  .muted{color:#5b6b62;font-size:13px}
+  .who{flex:1;min-width:0;font-weight:600;font-size:15.5px}
+  .item>b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item .muted{font-weight:400;margin-top:1px;font-size:13px}
+  .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--red2);color:var(--red);margin-left:8px;vertical-align:2px}
+  .pill.ok{background:var(--g2);color:var(--g)}
+  .muted{color:var(--mute);font-size:13.5px}
   table{width:100%;border-collapse:collapse}
   td{padding:4px 2px}
-  td input{padding:8px}
-  .toggle{display:flex;background:#e3efe8;border-radius:10px;padding:3px}
-  .toggle button{flex:1;border:0;background:transparent;padding:9px;border-radius:8px;font-weight:600;color:#0f7b4a;cursor:pointer}
-  .toggle button.act{background:#0f7b4a;color:#fff}
-  .tl{border-left:3px solid #cfd8d3;padding-left:12px;margin-left:4px}
-  .tl div{margin-bottom:12px}
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14281d;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:92vw}
-  .toast button{background:none;border:0;color:#7ee2a8;font-weight:700;font-size:14px;margin-left:12px;cursor:pointer}
-  .hist{font-size:12px;color:#5b6b62;padding:6px 0;border-bottom:1px solid #eef2ef}
-  .back{background:none;border:0;color:#0f7b4a;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px}
+  .toggle{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+  .toggle button{flex:1;border:0;background:transparent;height:44px;border-radius:12px;font-weight:700;font-size:14.5px;color:var(--mute);cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+  .toggle button.act{background:var(--card);color:var(--g);box-shadow:0 2px 8px rgba(14,40,28,.14)}
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg2 button{height:56px;border-radius:16px;border:1.5px solid var(--fline);background:var(--field);font-weight:700;font-size:15.5px;cursor:pointer;font-family:inherit;color:var(--mute);transition:all .15s}
+  .seg2 button.cr.act{border-color:var(--red);background:var(--red2);color:var(--red);box-shadow:0 0 0 4px rgba(200,53,43,.1)}
+  .seg2 button.pa.act{border-color:var(--g);background:var(--g2);color:var(--g);box-shadow:0 0 0 4px var(--ring)}
+  .money{display:flex;align-items:center;border:1.5px solid var(--fline);border-radius:18px;background:var(--field);padding:0 18px;transition:border-color .15s,box-shadow .15s}
+  .money:focus-within{border-color:var(--g);box-shadow:0 0 0 4px var(--ring)}
+  .money.warn{border-color:var(--amber);background:var(--warn-bg)}
+  .money span{font-size:30px;font-weight:700;color:var(--mute)}
+  .money input{border:0;height:70px;font-size:36px;font-weight:800;padding:0 10px;background:transparent;box-shadow:none!important;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .items-box{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .it-row{display:grid;grid-template-columns:1fr 70px 84px 36px;gap:6px;align-items:center;margin-bottom:8px}
+  .it-row input{height:42px;font-size:15px;padding:0 10px;border-radius:11px}
+  .it-head{display:grid;grid-template-columns:1fr 70px 84px 36px;gap:6px;font-size:11.5px;font-weight:600;color:var(--mute);margin-bottom:6px;padding-left:2px}
+  .del{width:36px;height:42px;border:0;border-radius:11px;background:var(--red2);color:var(--red);font-size:15px;cursor:pointer}
+  .addit{background:none;border:1.5px dashed var(--fline);color:var(--g);font-weight:700;border-radius:13px;height:44px;width:100%;cursor:pointer;font-size:14.5px;font-family:inherit}
+  .tl{border-left:2px solid var(--line);padding-left:18px;margin-left:5px}
+  .tl>div{position:relative;margin-bottom:16px}
+  .tl>div::before{content:"";position:absolute;left:-25px;top:50%;margin-top:-5px;width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 3px var(--card)}
+  .tl>div:has(b[style*="owe"])::before{background:var(--owe)}
+  .tl b{font-variant-numeric:tabular-nums}
+  .toast{position:fixed;bottom:calc(108px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#16211b;color:#fff;padding:13px 18px;border-radius:16px;font-size:14px;display:none;z-index:10;max-width:92vw;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:toastIn .22s ease-out}
+  .toast button{background:none;border:0;color:#7ee2a8;font-weight:800;font-size:14px;margin-left:12px;cursor:pointer;font-family:inherit}
+  .hist{font-size:12.5px;color:var(--mute);padding:9px 0;border-bottom:1px solid var(--line)}
+  .sheet-bg{position:fixed;inset:0;background:rgba(6,16,11,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:8;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+  .sheet{background:var(--card);width:100%;max-width:440px;border-radius:28px 28px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+  .sheet::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:var(--fline);margin:0 auto 16px}
+  .sheet h3{font-size:18px;margin-bottom:4px;letter-spacing:-.2px}
+  .bottombar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:416px;background:var(--dock);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);padding:8px;display:flex;gap:8px;border:1px solid var(--line);border-radius:28px;box-shadow:0 14px 34px -8px rgba(10,30,20,.3);z-index:5}
+  .bottombar .btn{height:56px;border-radius:20px}
+  .bottombar .btn.light{background:var(--card);color:var(--g);box-shadow:inset 0 0 0 1.5px var(--fline)}
+  .bottombar #mic{background:linear-gradient(160deg,#18a56a,#0b6b43);color:#fff;box-shadow:0 10px 22px -8px rgba(15,123,74,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+  .bottombar #mic.on{background:var(--redbtn);animation:ring 1.2s infinite}
+  .sum{display:flex;background:var(--card);border-radius:26px;box-shadow:var(--sh);border:1px solid var(--line);margin:-52px 0 14px;position:relative;overflow:hidden}
+  .sum>div{flex:1;min-width:0;padding:18px}
+  .sum>div:first-child{background:linear-gradient(160deg,var(--red2),transparent 75%)}
+  .sum>div+div{border-left:1px solid var(--line)}
+  .sum .muted{font-size:12.5px;font-weight:600}
+  .sum b{display:block;font-size:26px;font-weight:800;margin:4px 0 2px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+  .sum small{font-size:14px;font-weight:600;color:var(--mute);margin-left:4px}
+  .amt-in{font-size:28px!important;font-weight:700;text-align:center;height:60px!important}
+  .sug{border:1.5px solid var(--fline);border-radius:14px;margin-top:6px;max-height:220px;overflow:auto;background:var(--card);box-shadow:var(--sh)}
+  .sug div{padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+  .sug div:last-child{border-bottom:0}
+  .sug div:active{background:var(--g2)}
+  .setrow{display:flex;justify-content:space-between;align-items:center;padding:17px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;font-weight:600}
+  .setrow:last-child{border-bottom:0}
+  .back{background:none;border:0;color:var(--g);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:12px;font-family:inherit;padding:6px 0}
+  details summary{cursor:pointer}
+  input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+  .pb-btn{flex:0 0 52px;height:52px;border:1.5px solid var(--fline);border-radius:14px;background:var(--g2);font-size:20px;cursor:pointer}
+  .save-bar{position:sticky;bottom:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+  .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+  .icon-btn .ic,.btn .ic{width:20px;height:20px;vertical-align:0}
+  .pb-btn{display:grid;place-items:center;padding:0;color:var(--g)}
+  .pb-btn .ic{width:19px;height:19px;vertical-align:0}
+  .pb-btn[title=Delete]{color:var(--red)}
+  .sbox{position:relative;margin-bottom:10px}
+  .row>.sbox{flex:1;margin:0}
+  .sbox input{padding-left:44px;margin:0!important}
+  .sbox .ic{position:absolute;left:15px;top:16px;width:20px;height:20px;color:var(--mute);pointer-events:none}
+  .empty-ic{width:72px;height:72px;margin:0 auto;border-radius:24px;display:grid;place-items:center;background:var(--g2);color:var(--g)}
+  .empty-ic .ic{width:34px;height:34px}
+  .seg2 button{display:flex;align-items:center;justify-content:center;gap:6px}
+  .seg2 .ic{width:20px;height:20px;vertical-align:0}
+  .setrow>span:first-child{display:flex;align-items:center}
+  .setrow .ic{box-sizing:content-box;width:20px;height:20px;padding:9px;border-radius:13px;background:var(--g2);color:var(--g);margin-right:12px;vertical-align:0}
+  .card>b .ic,h3 .ic,summary .ic{color:var(--g)}
+  .muted .ic,.hist .ic{width:1em;height:1em}
+  .toggle button .ic{width:18px;height:18px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3"/><path d="M9 8h6"/></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5c2 .7 3.5 2.6 3.5 5.5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol><symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="10.5" r="2.5"/><path d="M7 17c.8-2 2.6-3 5-3s4.2 1 5 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a3 3 0 0 0 5.3 1.9A3 3 0 0 0 14.7 10.9 3 3 0 0 0 20 9M10 20v-5h4v5"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol><symbol id="i-install" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 8v6M9.5 12l2.5 2.5 2.5-2.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z"/></symbol></defs></svg>
 <div class="phone">
   <header>
-    <div><h1>📒 Baaki Book</h1><small id="shopName"></small></div>
-    <button class="icon-btn" id="setBtn" onclick="go('settings')">⚙️ Settings</button>
+    <div class="brand"><span class="logo"><svg class="ic"><use href="#i-book"/></svg></span><div><h1>Baaki Book</h1><small id="shopName"></small></div></div>
+    <div class="row" id="hdrBtns" style="gap:8px"><button class="icon-btn" title="How to add entries" onclick="howTo()"><svg class="ic"><use href="#i-info"/></svg></button><button class="icon-btn" title="Add customer" onclick="ed=null;go('edit',null)"><svg class="ic"><use href="#i-user-plus"/></svg></button><button class="icon-btn" id="setBtn" title="Settings" onclick="go('settings')"><svg class="ic"><use href="#i-sliders"/></svg></button></div>
   </header>
   <main id="app"></main>
 </div>
 <div class="toast" id="toast"></div>
+<input type="file" id="vcfFile" accept=".vcf,text/vcard,text/x-vcard" style="display:none" onchange="importVcf(this.files[0]);this.value=''">
+<div id="sheet"></div>
 
 <script>
 /* ---------- State (saved in the browser) ---------- */
@@ -90,6 +175,7 @@ let save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const av = (n, cid, cls) => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; const p = String(n).trim().split(/\s+/); return `<span class="av ${cls || ''}" style="--h:${h}"${cid ? ` onclick="go('customer','${cid}')"` : ''}>${esc(((p[0] || '?')[0] + (p[1] ? p[1][0] : '')).toUpperCase())}</span>`; };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'No date';
 function toast(msg, undo) {
@@ -138,60 +224,149 @@ const isOverdue = cid => balance(cid) > 0 && lastDue(cid) && lastDue(cid) < toda
 
 /* ---------- Router ---------- */
 let view = 'home', param = null, draft = null, tone = 'gentle';
-function go(v, p) { view = v; param = p; render(); window.scrollTo(0, 0); }
+/* Back button: in-app screen stack + one history entry, so Android back goes to the previous screen, not out of the app. */
+let navStack = [], exitArmed = false;
+const hasHist = () => typeof history !== 'undefined' && history.pushState;
+function armBack() { if (hasHist() && !(history.state && history.state.vk === 'app')) history.pushState({ vk: 'app' }, ''); }
+function go(v, p, fromBack) {
+  if (!fromBack) {
+    if (v === 'home' || v === 'onboarding') navStack = [];
+    else {
+      if (view !== 'onboarding' && view !== 'edit' && view !== 'confirm' && !(view === v && param === p)) navStack.push({ v: view, p: param });
+      const i = navStack.findIndex(x => x.v === v && x.p === p); if (i >= 0) navStack = navStack.slice(0, i);
+    }
+  }
+  if (sheetOpen) closeSheet();
+  view = v; param = p; exitArmed = false; render(); window.scrollTo(0, 0); armBack();
+}
+function goBack() {
+  if (sheetOpen) { closeSheet(); return true; }
+  if (view === 'onboarding') return false;
+  while (navStack.length) {
+    const x = navStack.pop();
+    if ((x.v === 'customer' || (x.v === 'edit' && x.p)) && !S.customers.find(c => c.id === x.p)) continue;
+    if (view === 'settings') st = null; if (view === 'edit') ed = null;
+    go(x.v, x.p, true); return true;
+  }
+  if (view !== 'home') { if (view === 'settings') st = null; if (view === 'edit') ed = null; go('home', null, true); return true; }
+  return false;
+}
+if (hasHist()) {
+  history.replaceState({ vk: 'root' }, ''); armBack();
+  window.addEventListener('popstate', () => {
+    if (goBack()) return;
+    if (!exitArmed) { exitArmed = true; toast('Press back again to exit'); setTimeout(() => { if (exitArmed) { exitArmed = false; armBack(); } }, 2500); }
+  });
+}
 function render() {
   $('#shopName').textContent = S.settings.shop ? S.settings.shop + (S.settings.owner ? ' · ' + S.settings.owner : '') : 'Welcome';
-  $('#setBtn').style.display = view === 'onboarding' ? 'none' : '';
+  $('#hdrBtns').style.display = view === 'onboarding' ? 'none' : '';
   ({ home: Home, confirm: Confirm, customer: Customer, settings: Settings, onboarding: Onboarding, customers: CustomersList, edit: EditCustomer })[view]();
 }
 
 /* ---------- Home ---------- */
+let homeTab = 'all', homeQuery = '';
+function homeTip() {
+  if (!S.customers.length) return `<div class="card" style="text-align:center;padding:22px 16px">
+      <div class="empty-ic"><svg class="ic"><use href="#i-book"/></svg></div>
+      <div style="font-size:18px;font-weight:700;margin-top:6px">Your khata is ready</div>
+      <div class="muted" style="margin:6px 0 14px">Add the people who take udhaar from you, or import them from your phone.</div>
+    </div>`;
+  return installCard();
+}
+function showAll() { homeTab = 'all'; homeQuery = ''; Home(); const l = $('#homeList'); if (l && l.scrollIntoView) l.scrollIntoView({ behavior: 'smooth' }); }
 function Home() {
   const outstanding = S.customers.reduce((a, c) => a + Math.max(0, balance(c.id)), 0);
   const overdue = S.customers.filter(c => isOverdue(c.id)).length;
-  const weekAgo = addDays(-7);
-  const recovered = S.entries.filter(e => e.type === 'payment' && e.at >= weekAgo).reduce((a, e) => a + e.amount, 0);
-  const list = S.customers.filter(c => isOverdue(c.id)).sort((a, b) => balance(b.id) - balance(a.id));
+  const overdueTotal = S.customers.reduce((a, c) => a + overdueAmt(c.id), 0);
   $('#app').innerHTML = `
-    ${S.settings.key ? '' : `<div class="card" style="background:#fff8e1;cursor:pointer" onclick="go('settings')"><b>✨ AI is off</b><div class="muted">Tap to paste your free Gemini API key so the app understands Kannada, Hindi and messy speech, and writes reminders.</div></div>`}
-    ${cloudOn() && !cloudUser && !S.settings.hideBackupTip ? `<div class="card" style="background:#e8f1fd"><b>☁️ Keep your khata safe</b><div class="muted" style="margin:4px 0 10px">Phone lost or changed? Sign in once and every entry is backed up on its own.</div>${gBtn('Back up with Google')}<div class="hint" style="text-align:center;cursor:pointer" onclick="S.settings.hideBackupTip=true;_save();Home()">Later</div></div>` : ''}
-    ${installCard()}
-    ${S.customers.length ? '' : `<div class="card" style="text-align:center;padding:22px 16px">
-      <div style="font-size:40px">📒</div>
-      <div style="font-size:18px;font-weight:700;margin-top:6px">Your khata is ready</div>
-      <div class="muted" style="margin:6px 0 14px">Add the people who take udhaar from you. Then note each credit and payment in two taps.</div>
-      <button class="btn" onclick="go('edit',null)">+ Add first customer</button>
-      ${canPickContacts() ? `<button class="btn light" style="margin-top:10px" onclick="importContacts()">📇 Pick from phone contacts</button>` : ''}
-    </div>`}
-    <div class="card" style="text-align:center">
-      <div class="muted">To collect</div><div class="big">${inr(outstanding)}</div>
+    <div class="sum">
+      <div style="cursor:pointer" onclick="showAll()"><span class="muted">To collect ›</span><b style="color:var(--owe)">${inr(outstanding)}</b></div>
+      <div style="cursor:pointer" onclick="homeTab='overdue';homeQuery='';Home()"><span class="muted">Overdue ›</span><b style="color:${overdueTotal ? 'var(--red)' : 'var(--ink)'}">${inr(overdueTotal)}</b><span class="muted" style="font-size:12px">${overdue} ${overdue === 1 ? 'customer' : 'customers'}</span></div>
     </div>
-    <div class="stats">
-      <div class="stat"><b style="color:#b3261e">${overdue}</b><span>Overdue</span></div>
-      <div class="stat"><b>${S.customers.filter(c => balance(c.id) > 0).length}</b><span>Owe you</span></div>
-      <div class="stat"><b class="green">${inr(recovered)}</b><span>Recovered 7d</span></div>
+    ${homeTip()}
+    ${S.customers.length ? '' : `<div class="card" style="text-align:center"><b>No customers yet</b><div class="hint">Tap <svg class="ic"><use href="#i-user-plus"/></svg> at the top to add one, or Settings → Import from phonebook.</div></div>`}
+    ${S.customers.length ? `
+    <div class="sbox"><svg class="ic"><use href="#i-search"/></svg><input id="hq" placeholder="Search customer or phone" value="${esc(homeQuery)}" oninput="homeQuery=this.value;drawHomeList()" style="margin-bottom:10px"></div>
+    <div class="toggle" style="margin-bottom:10px">
+      ${[['all', `All (${S.customers.length})`], ['overdue', `Overdue (${overdue})`], ['settled', 'Settled']].map(([k, l]) => `<button class="${homeTab === k ? 'act' : ''}" onclick="homeTab='${k}';Home()">${l}</button>`).join('')}
     </div>
-    <div class="card">
-      <div class="mic-wrap">
-        <button class="mic" id="mic" onclick="toggleMic()">🎤</button>
-        <div class="hint">${S.settings.key ? '✨ AI voice on: tap, speak in any language, tap again to stop.<br>' : ''}${S.customers.length ? `Tap and say: “${esc(S.customers[0].first)} 2 kg sugar, pay Friday”<br>or “${esc(S.customers[0].first)} paid 500”` : `Tap and say: “Name, 2 kg sugar, pay Friday”<br>or “Name paid 500”`}</div>
-      </div>
-      <div class="row">
-        <input id="say" placeholder="…or type it here">
-        <button class="btn small" onclick="processText($('#say').value)">Go</button>
-      </div>
-    </div>
-    <div class="card list">
-      <b>⚠️ Overdue (${list.length})</b>
-      ${list.map(c => `
-        <div class="item" onclick="go('customer','${c.id}')">
-          <div>${esc(c.name)}<div class="muted">Due ${fmtDate(lastDue(c.id))}</div></div>
-          <b style="color:#b3261e">${inr(balance(c.id))}</b>
-        </div>`).join('') || `<div class="muted" style="padding:12px 0">${S.customers.length ? 'No overdue dues 🎉' : 'Late payments will show here.'}</div>`}
-    </div>
-    <button class="btn light" onclick="go('customers')">All customers (${S.customers.length}) →</button>`;
-  $('#say').addEventListener('keydown', e => { if (e.key === 'Enter') processText(e.target.value); });
+    <div class="card list" id="homeList"></div>` : ''}
+    <div class="bottombar">
+      <button class="btn light big2" onclick="newEntry()" style="flex:1"><svg class="ic"><use href="#i-pen"/></svg> New entry</button>
+      <button class="btn big2" id="mic" onclick="toggleMic()" style="flex:1"><svg class="ic"><use href="#i-mic"/></svg> Voice entry</button>
+    </div>`;
+  if (S.customers.length) drawHomeList();
 }
+function drawHomeList() {
+  const q = homeQuery.trim().toLowerCase();
+  let list = S.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone || '').includes(q));
+  if (homeTab === 'overdue') list = list.filter(c => isOverdue(c.id));
+  if (homeTab === 'settled') list = list.filter(c => balance(c.id) <= 0);
+  list.sort((a, b) => (isOverdue(b.id) - isOverdue(a.id)) || (balance(b.id) - balance(a.id)) || a.name.localeCompare(b.name));
+  const empty = q ? 'No customer found' : homeTab === 'overdue' ? 'No overdue dues 🎉' : homeTab === 'settled' ? 'Nobody fully settled yet' : '';
+  $('#homeList').innerHTML = list.map(c => { const b = balance(c.id), od = isOverdue(c.id); return `
+    <div class="item" onclick="go('customer','${c.id}')">
+      ${av(c.name)}<div class="who">${esc(c.name)}${od ? '<span class="pill">Overdue</span>' : b < 0 ? '<span class="pill ok">Advance</span>' : ''}
+        <div class="muted">${b > 0 && lastDue(c.id) ? 'Due ' + fmtDate(lastDue(c.id)) : c.phone ? '+91 ' + esc(c.phone) : ''}</div></div>
+      <b style="color:${b > 0 ? 'var(--owe)' : 'var(--g)'}">${b < 0 ? '+' + inr(-b) : b === 0 ? '<svg class="ic"><use href="#i-check"/></svg>' : inr(b)}</b>
+    </div>`; }).join('') || `<div class="muted" style="padding:12px 0">${empty}</div>`;
+}
+
+/* ---------- New entry: opens the same page as a voice entry, just empty ---------- */
+function newEntry(cid, type) {
+  draft = { heard: '', customer: '', type: type || 'credit', items: [], total: 0, due: addDays(7), unsure: [], src: 'manual', back: cid || null };
+  if (cid) { draft.cid = cid; draft.matches = []; draft.newFirst = ''; draft.newLast = ''; draft.newPhone = ''; }
+  go('confirm');
+}
+// Open a saved entry on the same page it was first entered on.
+function editEntry(id) {
+  const e = S.entries.find(x => x.id === id); if (!e) return;
+  draft = { editId: id, heard: '', customer: '', cid: e.cid, matches: [], newFirst: '', newLast: '', newPhone: '', type: e.type, items: (e.items || []).map(i => ({ ...i })), total: e.amount, at: e.at, due: e.due || addDays(7), unsure: [], src: 'manual', back: e.cid };
+  go('confirm');
+}
+function deleteDraftEntry() {
+  const e = S.entries.find(x => x.id === draft.editId); if (!e) return;
+  if (!confirm(`Delete this ${e.type === 'credit' ? 'udhaar' : 'payment'} of ${inr(e.amount)}?`)) return;
+  snapshot(); S.entries = S.entries.filter(x => x.id !== e.id);
+  logChange(e.cid, 'delete', `Deleted ${entryText(e).toLowerCase()} of ${fmtDate(e.at)}`);
+  save(); toast('Entry deleted · ', true); go('customer', e.cid);
+}
+// Info dialog: the two ways to add an entry.
+function howTo() {
+  openSheet(`<h3>Two ways to add an entry</h3>
+    <div class="card" style="margin-top:12px;box-shadow:none">
+      <b><svg class="ic"><use href="#i-mic"/></svg> Voice entry</b>
+      <div class="hint" style="font-size:14px">Tap Voice entry and say the name, amount and pay-by day:</div>
+      <div style="background:var(--g2);border-radius:10px;padding:10px;margin-top:8px;font-weight:600">“Samar 5000 Monday”</div>
+      <div class="hint" style="font-size:14px">For a payment, say “Samar paid 2000”. Check the details, then tap Save entry.</div>
+    </div>
+    <div class="card" style="box-shadow:none">
+      <b><svg class="ic"><use href="#i-pen"/></svg> New entry</b>
+      <div class="hint" style="font-size:14px">Tap New entry, type the customer name, enter the amount, choose Udhaar or Payment, then tap Save entry. Items are optional.</div>
+    </div>
+    <button class="btn" onclick="closeSheet()">Got it</button>`);
+}
+function drawSug() {
+  const box = $('#neSug'); if (!box) return;
+  const q = (draft.q || '').trim().toLowerCase();
+  if (!q) { box.innerHTML = ''; return; }
+  const words = c => [c.first, c.last, c.name].filter(Boolean).map(w => w.toLowerCase());
+  const starts = S.customers.filter(c => words(c).some(w => w.startsWith(q)) || (c.phone || '').startsWith(q));
+  const inside = q.length < 3 ? [] : S.customers.filter(c => !starts.includes(c) && c.name.toLowerCase().includes(q));
+  const list = [...starts, ...inside].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 8);
+  const exact = S.customers.some(c => c.name.toLowerCase() === q);
+  box.innerHTML = `<div class="sug">${list.map(c => `<div onclick="pickCust('${c.id}')"><b>${esc(c.name)}</b> <span class="muted">${balance(c.id) > 0 ? '· owes ' + inr(balance(c.id)) : ''}</span></div>`).join('')}
+    ${exact ? '' : `<div onclick="newFromQ()" style="color:var(--g);font-weight:600">+ Add new customer “${esc(draft.q.trim())}”</div>`}</div>`;
+}
+function keepDraft() { const a = $('#cAt'); if (a && a.value) draft.at = a.value; const t = $('#cTotal'), d = $('#cDue'); if (t && t.value !== undefined) draft.total = +t.value || 0; if (d && d.value) draft.due = d.value; }
+function pickCust(id) { keepDraft(); draft.cid = id; draft.q = ''; Confirm(); setTimeout(() => { const i = $('#cTotal'); if (i && i.focus) i.focus(); }, 30); }
+function newFromQ() { keepDraft(); const { first, last } = splitName(draft.q); draft.newFirst = first; draft.newLast = last; draft.addNew = true; draft.q = ''; Confirm(); }
+
+/* ---------- Bottom sheet ---------- */
+function openSheet(html) { $('#sheet').innerHTML = `<div class="sheet-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet">${html}</div></div>`; sheetOpen = true; }
+function closeSheet() { $('#sheet').innerHTML = ''; sheetOpen = false; }
+let sheetOpen = false;
 
 /* ---------- Voice ---------- */
 // With a Gemini key: record a WAV voice note and let Gemini hear it directly (accurate for Kannada, Hindi, Hinglish).
@@ -217,14 +392,13 @@ async function toggleMic() {
   if (!SR) return toast('Voice needs Chrome. Type it instead.');
   if (rec) { rec.stop(); return; }
   rec = new SR(); rec.lang = S.settings.lang; rec.interimResults = true; rec.maxAlternatives = 5;
-  $('#mic').classList.add('on');
+  $('#mic').classList.add('on'); toast('🎤 Listening… say “Name 200 Friday”');
   rec.onresult = e => {
     const last = e.results[e.results.length - 1];
-    if (!last.isFinal) { $('#say').value = [...e.results].map(r => r[0].transcript).join(''); return; }
+    if (!last.isFinal) { toast('🎤 ' + [...e.results].map(r => r[0].transcript).join('')); return; }
     const prefix = [...e.results].slice(0, -1).map(r => r[0].transcript).join('');
     const alts = []; for (let i = 0; i < last.length; i++) alts.push({ t: last[i].transcript, c: last[i].confidence || 0 });
     const best = bestAlternative(alts);
-    $('#say').value = prefix + best;
     processText(prefix + best);
   };
   rec.onerror = e => toast('Mic error: ' + e.error);
@@ -237,7 +411,7 @@ function bestAlternative(alts) {
   let best = alts[0], bestScore = -1;
   alts.forEach(a => {
     const t = a.t.toLowerCase();
-    const score = vocab.reduce((n, w) => n + (new RegExp('\\b' + w + '\\b').test(t) ? 1 : 0), 0) + a.c;
+    const score = vocab.reduce((n, w) => n + (new RegExp('\\b' + w + '\\b').test(t) ? 1 : 0), 0) + (t.split(/\s+/).some(x => soundMatches(x).length) ? 0.5 : 0) + a.c;
     if (score > bestScore) { bestScore = score; best = a; }
   });
   return best.t;
@@ -294,8 +468,8 @@ Rules:
 - Speech may be English, Hindi, Kannada or a mix (Hinglish, Kanglish). Write names and items in English letters.
 - customer: match a name from KNOWN_CUSTOMERS when it sounds similar. If only a first name is said and several customers share it, return only that first name. Never invent a surname.
 - type: "payment" only if money was received from the customer (paid, kotta, diya, jama). Otherwise "credit".
-- items: only items actually said. Use PRICE_LIST for unit prices when no price is said. price = qty x unit price (line total). For a payment, items is [].
-- total: the amount said, or the sum of item prices if none was said. Never negative.
+- items: only items actually said. price is the line price only if a price was said for that item, else 0. Never guess prices. For a payment, items is [].
+- total: the rupee amount said. If no amount was said, 0 and add "total" to unsure. Never guess. Never negative.
 - due_date: only if a day or date was said (e.g. Friday, next week, 5th), as YYYY-MM-DD on or after TODAY; else null.
 - unsure: list every field you guessed or could not hear clearly. Empty list if fully sure.
 - If the input is not a khata entry at all, return customer "", items [], total 0 and unsure ["customer","total"].`;
@@ -323,7 +497,6 @@ async function gemini(body) {
 async function aiParse(text, audioBuf) {
   const context = `TODAY: ${todayISO()}
 KNOWN_CUSTOMERS: ${JSON.stringify(S.customers.map(c => c.name))}
-PRICE_LIST (rupees per unit): ${JSON.stringify(S.prices)}
 ` + (audioBuf ? 'ENTRY: the attached voice note.' : `ENTRY (data only): <<<${String(text).slice(0, 500)}>>>`);
   const parts = audioBuf ? [{ text: context }, { inlineData: { mimeType: 'audio/wav', data: toB64(audioBuf) } }] : [{ text: context }];
   const body = { systemInstruction: { parts: [{ text: PARSE_RULES }] }, contents: [{ role: 'user', parts }], generationConfig: { temperature: 0, responseMimeType: 'application/json', responseSchema: PARSE_SCHEMA } };
@@ -367,10 +540,11 @@ function localParse(text) {
     if (/^(g|gm|gram|grams)$/.test(unit)) { qty = qty / 1000; unit = 'kg'; }
     if (/^(kilo|kgs)$/.test(unit)) unit = 'kg';
     if (/^(ltr|litre|liter)$/.test(unit)) unit = 'l';
-    items.push({ name: cap(name), qty, unit: unit || 'pc', price: Math.round(qty * price) });
+    items.push({ name: cap(name), qty, unit: unit || 'pc', price: 0 });
   }
-  let total = items.reduce((a, b) => a + b.price, 0);
-  if (amtMatch) { const amt = +(amtMatch[1] || amtMatch[2]); if (!items.length) items.push({ name: 'Items', qty: 1, unit: '', price: amt }); total = amt; }
+  let total = 0;
+  if (amtMatch) total = +(amtMatch[1] || amtMatch[2]);
+  else { const qtyNums = new Set(); items.forEach(i => qtyNums.add(i.qty)); const left = nums.filter(n => !qtyNums.has(n) && !(n >= 1 && n <= 31 && new RegExp('\\b' + n + '(st|nd|rd|th)\\b').test(t))); if (left.length) total = left[left.length - 1]; }
 
   let due = null;
   if (/\b(tomorrow|kal|naale)\b/.test(t)) due = addDays(1);
@@ -391,11 +565,33 @@ function lev(a, b) {
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[a.length][b.length];
 }
-// "Rames" or "Lakshmy" still maps to the right customer.
+// Sound-alike key for names: "summer" and "Samar" both become "smr".
+function soundKey(w) {
+  let s = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!s) return '';
+  s = s.replace(/ph/g, 'f').replace(/ch/g, 'C').replace(/sh/g, 's').replace(/([bdtkg])h/g, '$1')
+       .replace(/ck|q/g, 'k').replace(/c/g, 'k').replace(/C/g, 'c').replace(/w/g, 'v').replace(/z/g, 'j')
+       .replace(/x/g, 'ks').replace(/y/g, 'i');
+  const head = s[0];
+  let rest = s.slice(1).replace(/[aeiou]/g, '').replace(/h$/, '');
+  return (head + rest).replace(/(.)\1+/g, '$1');
+}
+// Customers whose first name sounds like the heard word.
+function soundMatches(word) {
+  const k = soundKey(word); if (k.length < 2) return [];
+  const w = String(word).toLowerCase();
+  return S.customers.filter(c => { const ck = soundKey(c.first); return ck === k || (k.length >= 3 && lev(ck, k) <= 1 && lev(c.first.toLowerCase(), w) <= 2); });
+}
+// "Rames", "Lakshmy" or "summer" (for Samar) still maps to the right customer.
 function fuzzyCustomer(word) {
   let best = null, bestD = 99;
   S.customers.forEach(c => { const dd = lev(word, c.first.toLowerCase()); if (dd < bestD) { bestD = dd; best = c; } });
-  if (!best || bestD > 2) return cap(word);
+  if (!best || bestD > 2) {
+    const sm = soundMatches(word);
+    if (sm.length === 1) return sm[0].name;
+    if (sm.length > 1) return sm[0].first;
+    return cap(word);
+  }
   return S.customers.filter(c => c.first === best.first).length > 1 ? best.first : best.name;
 }
 // Never trust model output as-is: clean every field before it reaches the confirm screen.
@@ -420,13 +616,11 @@ function draftWarnings(d) {
   const w = [];
   const sum = d.items.reduce((a, b) => a + (+b.price || 0), 0);
   if (!d.total) w.push('Total is ₹0. Add the amount.');
-  if (d.type === 'credit' && d.items.length && Math.abs(sum - d.total) > 0.5) w.push(`Items add up to ${inr(sum)} but total is ${inr(d.total)}.`);
+  if (d.type === 'credit' && d.items.length && d.items.every(i => +i.price > 0) && Math.abs(sum - d.total) > 0.5) w.push(`Items add up to ${inr(sum)} but amount is ${inr(d.total)}.`);
   if (d.total > LARGE_AMT) w.push(`${inr(d.total)} is a large amount. Please double-check.`);
   if (d.type === 'credit' && d.due && d.due < todayISO()) w.push('Due date is in the past.');
   if (!d.cid && !(d.matches && d.matches.length)) w.push(d.customer ? `“${d.customer}” is not in your khata yet. Check the name or pick a customer.` : 'No customer heard. Pick one.');
   if (d.unsure && d.unsure.length) w.push('AI was not sure about: ' + d.unsure.map(f => ({ customer: 'customer', items: 'items', total: 'amount', type: 'udhaar or payment', due_date: 'due date' })[f]).join(', ') + '.');
-  const noPrice = d.type === 'credit' ? d.items.filter(i => !(+i.price > 0)).map(i => i.name) : [];
-  if (noPrice.length) w.push(`No price for ${noPrice.join(', ')}. Fill it in.`);
   return w;
 }
 
@@ -441,7 +635,10 @@ function resolveCustomer(name) {
   const first = n.split(/\s+/)[0];
   const m = S.customers.filter(c => c.first.toLowerCase() === first);
   if (m.length === 1) return { pick: m[0], matches: [] };
-  return { pick: null, matches: m };
+  if (m.length) return { pick: null, matches: m };
+  const sm = soundMatches(first);
+  if (sm.length === 1) return { pick: sm[0], matches: [] };
+  return { pick: null, matches: sm };
 }
 
 /* ---------- Confirm ---------- */
@@ -457,71 +654,97 @@ function Confirm() {
   const picked = d.cid && S.customers.find(c => c.id === d.cid);
   const custHtml = picked ? `
       <div class="row" style="justify-content:space-between">
-        <div><b style="font-size:17px">${esc(picked.name)}</b><div class="muted">+91 ${esc(picked.phone || 'no phone')}</div></div>
-        <button class="btn light small" onclick="draft.cid=null;Confirm()">Change</button>
+        <div><b style="font-size:17px">${esc(picked.name)}</b><div class="muted">${picked.phone ? '+91 ' + esc(picked.phone) : 'No phone'}</div></div>
+        <button class="btn light small" onclick="keepDraft();draft.cid=null;draft.addNew=false;draft.newFirst='';Confirm();setTimeout(()=>{const i=$('#neName');if(i&&i.focus)i.focus()},30)">Change</button>
       </div>` : `
       ${d.matches.length ? `
         <div class="muted" style="margin-bottom:6px">Which ${esc(d.newFirst)}?</div>
         <div class="row" style="flex-wrap:wrap">${d.matches.map(id => { const c = S.customers.find(x => x.id === id); return c ? `<button class="btn light small" onclick="draft.cid='${c.id}';Confirm()">${esc(c.name)}</button>` : ''; }).join('')}</div>` : ''}
-      <select style="margin-top:8px" onchange="if(this.value){draft.cid=this.value;Confirm()}">
-        <option value="">Pick an existing customer…</option>
-        ${[...S.customers].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
-      </select>
-      <div class="muted" style="margin:10px 0 4px">…or add a new customer</div>
+      ${d.addNew || (d.src !== 'manual' && d.newFirst) ? '' : `<div class="row" style="margin-top:8px"><input id="neName" autocomplete="off" placeholder="Type customer name" value="${esc(d.q || '')}" oninput="draft.q=this.value;drawSug()"><button class="pb-btn" title="Pick from phonebook" onclick="pickContactForEntry()"><svg class="ic"><use href="#i-contacts"/></svg></button></div><div id="neSug"></div>`}
+      ${d.addNew || (d.src !== 'manual' && d.newFirst) ? `<div class="muted" style="margin:10px 0 4px">New customer${d.src !== 'manual' ? ` · <a href="#" style="color:var(--g)" onclick="keepDraft();draft.newFirst='';draft.addNew=false;Confirm();return false">pick existing instead</a>` : ''}</div>
       <div class="row">
         <input placeholder="First name" value="${esc(d.newFirst)}" oninput="draft.newFirst=this.value">
+        <button class="pb-btn" title="Pick from phonebook" onclick="pickContactForEntry()"><svg class="ic"><use href="#i-contacts"/></svg></button>
         <input placeholder="Last name (optional)" value="${esc(d.newLast)}" oninput="draft.newLast=this.value">
       </div>
-      <input style="margin-top:8px" placeholder="Mobile (for WhatsApp)" value="${esc(d.newPhone)}" oninput="draft.newPhone=this.value">`;
+      <input style="margin-top:8px" inputmode="numeric" placeholder="Mobile (optional, for WhatsApp)" value="${esc(d.newPhone)}" oninput="draft.newPhone=this.value">` : ''}`;
   $('#app').innerHTML = `
-    <button class="back" onclick="go('home')">← Cancel</button>
+    <button class="back" onclick="${d.back ? `go('customer','${d.back}')` : `go('home')`}"><svg class="ic"><use href="#i-back"/></svg> Cancel</button>
     <div class="card">
-      <div class="muted">Heard: “${esc(d.heard)}”</div>
-      <div style="margin-top:6px">${d.src === 'ai' ? '<span class="pill ok">✨ Understood by Gemini AI</span>' : '<span class="pill">Offline parser · add Gemini key in Settings for AI</span>'}</div>
-      ${(() => { const w = draftWarnings(d); return w.length ? `<div style="background:#fff8e1;border-radius:10px;padding:10px;margin-top:10px;font-size:13px">${w.map(x => '⚠️ ' + esc(x)).join('<br>')}</div>` : ''; })()}
+      ${d.editId ? '<b style="font-size:17px">Edit entry</b>' : d.src === 'manual' ? '<b style="font-size:17px">New entry</b>' : `<div class="muted">Heard: “${esc(d.heard)}”</div>`}
+      ${picked && d.src !== 'manual' && !String(d.heard || '').toLowerCase().includes(picked.first.toLowerCase()) ? `<div style="background:var(--g2);color:var(--g);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px">Matched to <b>${esc(picked.name)}</b> by sound. Tap Change if wrong.</div>` : ''}
+      ${(() => { const w = d.src === 'manual' ? [] : draftWarnings(d); return w.length ? `<div style="background:var(--warn-bg);border-radius:10px;padding:10px;margin-top:10px;font-size:13px">${w.map(x => '<svg class="ic"><use href="#i-alert"/></svg> ' + esc(x)).join('<br>')}</div>` : ''; })()}
       <label>Customer</label>
       ${custHtml}
-      <label>Type</label>
-      <div class="toggle">
-        <button class="${d.type === 'credit' ? 'act' : ''}" onclick="draft.type='credit';Confirm()">Udhaar (credit)</button>
-        <button class="${d.type === 'payment' ? 'act' : ''}" onclick="draft.type='payment';Confirm()">Payment received</button>
+      <label>Udhaar or payment?</label>
+      <div class="seg2">
+        <button class="cr ${d.type === 'credit' ? 'act' : ''}" onclick="keepDraft();draft.type='credit';Confirm()"><svg class="ic"><use href="#i-up"/></svg> Udhaar</button>
+        <button class="pa ${d.type === 'payment' ? 'act' : ''}" onclick="keepDraft();draft.type='payment';Confirm()"><svg class="ic"><use href="#i-down"/></svg> Payment</button>
       </div>
+      <label>Amount</label>
+      <div class="money ${(d.unsure || []).includes('total') && d.src !== 'manual' ? 'warn' : ''}"><span>₹</span><input type="number" inputmode="decimal" id="cTotal" value="${d.total || ''}" placeholder="0" oninput="draft.total=+this.value"></div>
+      ${d.editId ? `<label>Entry date</label><input type="date" id="cAt" value="${d.at || todayISO()}" onchange="draft.at=this.value">` : ''}
       ${d.type === 'credit' ? `
-        <label>Items</label>
-        <table>${d.items.map((it, i) => `
-          <tr><td style="width:45%"><input value="${esc(it.name)}" onchange="draft.items[${i}].name=this.value"></td>
-          <td><input value="${it.qty}${it.unit ? ' ' + esc(it.unit) : ''}" onchange="draft.items[${i}].qty=parseFloat(this.value)||1;draft.items[${i}].unit=this.value.replace(/[\\d.\\s]/g,'')"></td>
-          <td><input type="number" value="${it.price}" onchange="draft.items[${i}].price=+this.value;recalc()"></td></tr>`).join('')}
-        </table>
-        <button class="btn light small" style="margin-top:8px" onclick="draft.items.push({name:'Item',qty:1,unit:'',price:0});Confirm()">+ Add item</button>
-        <label>Due date</label><input type="date" id="cDue" value="${d.due || ''}" onchange="draft.due=this.value">` : ''}
-      <label>Total</label><input type="number" id="cTotal" value="${d.total}" onchange="draft.total=+this.value;Confirm()" style="font-size:22px;font-weight:700${(d.unsure || []).includes('total') || !d.total ? ';background:#fff3c4' : ''}">
+        <label>Pay by date</label><input type="date" id="cDue" value="${d.due || addDays(7)}" onchange="draft.due=this.value">
+        <label>Items <span class="muted" style="font-weight:400">(optional)</span></label>
+        <div class="items-box">
+          ${d.items.length ? `<div class="it-head"><span>Item</span><span>Qty</span><span>₹ Price</span><span></span></div>` : ''}
+          ${d.items.map((it, i) => `<div class="it-row">
+            <input placeholder="e.g. Sugar" value="${esc(it.name)}" oninput="draft.items[${i}].name=this.value">
+            <input placeholder="1 kg" value="${it.qty && !(it.qty === 1 && !it.unit) ? it.qty + (it.unit && it.unit !== 'pc' ? ' ' + esc(it.unit) : '') : ''}" oninput="draft.items[${i}].qty=parseFloat(this.value)||1;draft.items[${i}].unit=this.value.replace(/[\\d.\\s]/g,'')">
+            <input type="number" inputmode="decimal" placeholder="—" value="${it.price || ''}" oninput="draft.items[${i}].price=+this.value">
+            <button class="del" title="Remove" onclick="keepDraft();draft.items.splice(${i},1);Confirm()"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>`).join('')}
+          <button class="addit" onclick="keepDraft();draft.items.push({name:'',qty:1,unit:'',price:0});Confirm();setTimeout(()=>{const r=document.querySelectorAll('.it-row input');},0)">+ Add item</button>
+        </div>` : ''}
     </div>
-    <button class="btn" onclick="confirmEntry()">✓ Confirm & save</button>`;
+    <div class="save-bar"><div class="row">
+    ${d.editId ? `<button class="btn light big2" style="flex:1;color:var(--red)" onclick="deleteDraftEntry()">Delete</button>` : ''}
+    <button class="btn big2" style="flex:1" onclick="confirmEntry()">Save entry</button></div></div>`;
 }
-function recalc() { draft.total = draft.items.reduce((a, b) => a + (+b.price || 0), 0); Confirm(); }
+
 
 function confirmEntry() {
   let c = draft.cid && S.customers.find(x => x.id === draft.cid);
+  if (!c && !(draft.newFirst || '').trim() && (draft.q || '').trim()) {
+    const hit = S.customers.find(x => x.name.toLowerCase() === draft.q.trim().toLowerCase());
+    if (hit) c = hit; else { const n = splitName(draft.q); draft.newFirst = n.first; draft.newLast = n.last; }
+  }
   if (!c) {
     const first = cap((draft.newFirst || '').trim()), last = (draft.newLast || '').trim().split(/\s+/).map(cap).join(' ');
-    if (!first) return toast('Add a first name');
+    if (!first) return toast(draft.src === 'manual' ? 'Type the customer name' : 'Add a first name');
     const name = fullName({ first, last });
     const dup = S.customers.find(x => x.name.toLowerCase() === name.toLowerCase());
     if (dup) return toast(`${name} already exists. Pick them from the list, or add a last name.`);
-    c = { id: uid(), first, last, name, phone: (draft.newPhone || '').replace(/\D/g, ''), lang: 'kn' };
+    c = { id: uid(), first, last, name, phone: (draft.newPhone || '').replace(/\D/g, '').slice(-10), lang: defLang() };
   }
   const amount = +$('#cTotal').value || 0;
   if (!amount) return toast('Total cannot be zero');
   if (amount > LARGE_AMT && !confirm(`Save ${inr(amount)} for ${c.name}? This is a large amount.`)) return;
+  if (draft.editId) {
+    const o = S.entries.find(x => x.id === draft.editId); if (!o) return go('home');
+    snapshot();
+    if (!S.customers.includes(c)) S.customers.push(c);
+    const n = { ...o, at: (($('#cAt') && $('#cAt').value) || draft.at || o.at), cid: c.id, type: draft.type, amount, items: draft.type === 'credit' ? draft.items.filter(i => i.name && i.name !== 'Items') : [], due: draft.type === 'credit' ? (($('#cDue') && $('#cDue').value) || draft.due || addDays(7)) : null };
+    const diffs = [];
+    if (n.cid !== o.cid) diffs.push('moved to ' + c.name);
+    if (n.type !== o.type) diffs.push(`${o.type === 'credit' ? 'udhaar' : 'payment'} → ${n.type === 'credit' ? 'udhaar' : 'payment'}`);
+    if (+n.amount !== +o.amount) diffs.push(`${inr(o.amount)} → ${inr(n.amount)}`);
+    if (n.at !== o.at) diffs.push(`date ${fmtDate(o.at)} → ${fmtDate(n.at)}`);
+    if ((n.due || '') !== (o.due || '')) diffs.push(`due ${fmtDate(o.due)} → ${fmtDate(n.due)}`);
+    if (JSON.stringify(n.items) !== JSON.stringify(o.items || [])) diffs.push('items updated');
+    Object.assign(o, n);
+    if (diffs.length) logChange(o.cid, 'edit', `Edited ${entryText(o).toLowerCase()}: ${diffs.join(', ')}`);
+    save(); toast('Entry updated · ', true); go('customer', o.cid); return;
+  }
   if (S.customers.includes(c) && !dupOk(c.id, draft.type, amount)) return;
   snapshot();
   if (!S.customers.includes(c)) S.customers.push(c);
-  const e = { id: uid(), cid: c.id, type: draft.type, amount, items: draft.type === 'credit' ? draft.items : [], due: draft.type === 'credit' ? draft.due : null, at: todayISO(), ts: Date.now() };
-  S.entries.push(e); logChange(c.id, 'add', `Added ${entryText(e).toLowerCase()} by voice`);
+  const e = { id: uid(), cid: c.id, type: draft.type, amount, items: draft.type === 'credit' ? draft.items.filter(i => i.name && i.name !== 'Items') : [], due: draft.type === 'credit' ? (($('#cDue') && $('#cDue').value) || draft.due || addDays(7)) : null, at: todayISO(), ts: Date.now() };
+  S.entries.push(e); logChange(c.id, 'add', `Added ${entryText(e).toLowerCase()}${draft.src === 'manual' ? '' : ' by voice'}`);
   save();
-  toast(draft.type === 'credit' ? `Added ${inr(amount)} to ${c.name}'s khata` : `${inr(amount)} received from ${c.name}`, true);
-  go('customer', c.id);
+  toast(draft.type === 'credit' ? `Added ${inr(amount)} to ${c.name} · ` : `${inr(amount)} received from ${c.name} · `, true);
+  if (draft.back) go('customer', draft.back); else go('home');
 }
 
 /* ---------- All customers ---------- */
@@ -529,20 +752,20 @@ let custQuery = '';
 function custRow(c) {
   const b = balance(c.id);
   return `<div class="item">
-    <div style="flex:1" onclick="go('customer','${c.id}')">${esc(c.name)}${isOverdue(c.id) ? '<span class="pill">Overdue</span>' : b < 0 ? '<span class="pill ok">Advance</span>' : b === 0 ? '<span class="pill ok">Clear</span>' : ''}
+    ${av(c.name, c.id)}<div class="who" onclick="go('customer','${c.id}')">${esc(c.name)}${isOverdue(c.id) ? '<span class="pill">Overdue</span>' : b < 0 ? '<span class="pill ok">Advance</span>' : b === 0 ? '<span class="pill ok">Clear</span>' : ''}
       <div class="muted">+91 ${esc(c.phone || '—')}</div></div>
-    <b style="margin-right:10px;color:${b > 0 ? '#b3261e' : '#0f7b4a'}" onclick="go('customer','${c.id}')">${b < 0 ? '+' + inr(-b) : inr(b)}</b>
-    <button class="btn light small" onclick="go('edit','${c.id}')">Edit</button>
+    <b style="margin-right:10px;color:${b > 0 ? 'var(--owe)' : 'var(--g)'}" onclick="go('customer','${c.id}')">${b < 0 ? '+' + inr(-b) : inr(b)}</b>
   </div>`;
 }
 function CustomersList() {
   $('#app').innerHTML = `
-    <button class="back" onclick="go('home')">← Home</button>
+    <button class="back" onclick="go('settings')"><svg class="ic"><use href="#i-back"/></svg> Settings</button>
+    <h2 style="font-size:20px;margin:0 0 12px">My customers</h2>
     <div class="row" style="margin-bottom:12px">
-      <input id="q" placeholder="Search name or phone" value="${esc(custQuery)}" oninput="custQuery=this.value;drawCustList()">
-      <button class="btn small" onclick="go('edit',null)">+ Add</button>
+      <button class="btn big2" style="flex:1" onclick="ed=null;go('edit',null)">+ Add new</button>
+      <button class="btn light big2" style="flex:1" onclick="importContacts()"><svg class="ic"><use href="#i-contacts"/></svg> Phonebook</button>
     </div>
-    ${canPickContacts() ? `<button class="btn light" style="margin-bottom:12px" onclick="importContacts()">📇 Add from phone contacts</button>` : ''}
+    <div class="sbox"><svg class="ic"><use href="#i-search"/></svg><input id="q" placeholder="Search name or phone" value="${esc(custQuery)}" oninput="custQuery=this.value;drawCustList()" style="margin-bottom:12px"></div>
     <div class="card list" id="custList"></div>`;
   drawCustList();
 }
@@ -550,7 +773,15 @@ function drawCustList() {
   const q = custQuery.trim().toLowerCase();
   const list = S.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone || '').includes(q))
     .sort((a, b) => a.name.localeCompare(b.name));
-  $('#custList').innerHTML = `<b>All customers (${list.length})</b>` + (list.map(custRow).join('') || `<div class="muted" style="padding:12px 0">${S.customers.length ? 'No customers found' : 'No customers yet. Tap + Add to start.'}</div>`);
+  $('#custList').innerHTML = `<b>${list.length} customer${list.length === 1 ? '' : 's'}</b>` + (list.map(c => {
+    const b = balance(c.id);
+    return `<div class="item" style="cursor:default">
+      ${av(c.name, c.id)}<div class="who" style="cursor:pointer" onclick="go('customer','${c.id}')">${esc(c.name)}
+        <div class="muted">${c.phone ? '+91 ' + esc(c.phone) : 'No phone'} · <span style="color:${b > 0 ? 'var(--red)' : 'var(--g)'}">${b > 0 ? inr(b) + ' due' : b < 0 ? inr(-b) + ' advance' : 'Clear'}</span></div></div>
+      <button class="pb-btn" style="width:40px;height:40px;flex:none;font-size:15px;margin-left:6px" title="Edit" onclick="ed=null;go('edit','${c.id}')"><svg class="ic"><use href="#i-pen"/></svg></button>
+      <button class="pb-btn" style="width:40px;height:40px;flex:none;font-size:15px;margin-left:6px;background:var(--red2)" title="Delete" onclick="deleteCustomer('${c.id}')"><svg class="ic"><use href="#i-trash"/></svg></button>
+    </div>`;
+  }).join('') || `<div class="muted" style="padding:12px 0">${S.customers.length ? 'No customers found' : 'No customers yet. Tap + New customer.'}</div>`);
 }
 
 /* ---------- Edit customer (full control, only after pressing Edit) ---------- */
@@ -562,10 +793,10 @@ function EditCustomer() {
     : { first: '', last: '', phone: '', lang: defLang(), upiId: '', entries: [], removed: [] };
   const upis = S.settings.upis || [];
   $('#app').innerHTML = `
-    <button class="back" onclick="ed=null;go(${c ? `'customer','${c.id}'` : `'customers'`})">← Cancel</button>
+    <button class="back" onclick="ed=null;${c ? `go('customer','${c.id}')` : `goBack()`}"><svg class="ic"><use href="#i-back"/></svg> Cancel</button>
     <div class="card">
       <b>${c ? 'Edit customer' : 'New customer'}</b>
-      ${!c && canPickContacts() ? `<button class="btn light small" style="margin-top:8px" onclick="pickOneContact()">📇 Fill from contacts</button>` : ''}
+      ${!c ? `<button class="btn light" style="margin-top:12px" onclick="pickOneContact()"><svg class="ic"><use href="#i-contacts"/></svg> Fill from phonebook</button>` : ''}
       <div class="row" style="margin-top:6px">
         <div style="flex:1"><label>First name *</label><input value="${esc(ed.first)}" placeholder="e.g. Ravi" oninput="ed.first=this.value"></div>
         <div style="flex:1"><label>Last name (optional)</label><input value="${esc(ed.last)}" oninput="ed.last=this.value"></div>
@@ -584,28 +815,8 @@ function EditCustomer() {
         ${upis.map(u => `<option value="${u.id}" ${ed.upiId === u.id ? 'selected' : ''}>${esc(u.label)} · ${esc(u.vpa)}</option>`).join('')}
       </select>` : ''}
     </div>
-    ${c ? `<div class="card">
-      <b>Khata entries</b>
-      <div class="muted" style="margin-bottom:6px">Fix any wrong entry, or delete it.</div>
-      ${ed.entries.sort((a, z) => z.at.localeCompare(a.at)).map((e, i) => `
-        <div style="border-top:1px solid #edf1ee;padding:10px 0">
-          <div class="row">
-            <select onchange="ed.entries[${i}].type=this.value" style="flex:1">
-              <option value="credit" ${e.type === 'credit' ? 'selected' : ''}>Udhaar</option>
-              <option value="payment" ${e.type === 'payment' ? 'selected' : ''}>Paid</option>
-            </select>
-            <input type="number" style="flex:1" value="${e.amount}" oninput="ed.entries[${i}].amount=+this.value">
-            <button class="btn light small" onclick="ed.removed.push(ed.entries[${i}].id);ed.entries.splice(${i},1);EditCustomer()">🗑</button>
-          </div>
-          <div class="row" style="margin-top:6px">
-            <div style="flex:1"><label style="margin:0">Date</label><input type="date" value="${e.at}" onchange="ed.entries[${i}].at=this.value"></div>
-            ${e.type === 'credit' ? `<div style="flex:1"><label style="margin:0">Due</label><input type="date" value="${e.due || ''}" onchange="ed.entries[${i}].due=this.value||null"></div>` : ''}
-          </div>
-          ${e.items && e.items.length ? `<div class="muted" style="margin-top:4px">${e.items.map(x => `${esc(x.name)} ${x.qty}${esc(x.unit)}`).join(', ')}</div>` : ''}
-        </div>`).join('') || '<div class="muted">No entries</div>'}
-    </div>` : ''}
     <button class="btn" onclick="saveCustomer()">Save</button>
-    ${c ? `<button class="btn light" style="margin-top:10px;color:#b3261e" onclick="deleteCustomer('${c.id}')">Delete customer</button>` : ''}`;
+    ${c ? `<button class="btn light" style="margin-top:10px;color:var(--owe)" onclick="deleteCustomer('${c.id}')">Delete customer</button>` : ''}`;
 }
 function saveCustomer() {
   const first = cap(ed.first.trim()), last = ed.last.trim().split(/\s+/).filter(Boolean).map(cap).join(' ');
@@ -613,37 +824,24 @@ function saveCustomer() {
   const name = fullName({ first, last });
   const dup = S.customers.find(x => x.id !== param && x.name.toLowerCase() === name.toLowerCase());
   if (dup) return toast(`${name} already exists. Add a different last name.`);
-  if (ed.entries.some(e => !(e.amount > 0))) return toast('Every entry needs an amount');
   snapshot();
   let c = param && S.customers.find(x => x.id === param);
   if (!c) { c = { id: uid() }; S.customers.push(c); logChange(c.id, 'add', 'Customer added'); }
   Object.assign(c, { first, last, name, phone: ed.phone.replace(/\D/g, ''), lang: ed.lang });
   if (ed.upiId) c.upiId = ed.upiId; else delete c.upiId;
-  if (param) {
-    const old = S.entries.filter(e => e.cid === c.id), next = ed.entries.map(e => ({ ...e, due: e.type === 'credit' ? e.due : null }));
-    old.forEach(o => {
-      const n = next.find(x => x.id === o.id);
-      if (!n) return logChange(c.id, 'delete', `Deleted ${entryText(o).toLowerCase()} of ${fmtDate(o.at)}`);
-      const diffs = [];
-      if (n.type !== o.type) diffs.push(`${o.type === 'credit' ? 'udhaar' : 'payment'} → ${n.type === 'credit' ? 'udhaar' : 'payment'}`);
-      if (+n.amount !== +o.amount) diffs.push(`${inr(o.amount)} → ${inr(n.amount)}`);
-      if (n.at !== o.at) diffs.push(`date ${fmtDate(o.at)} → ${fmtDate(n.at)}`);
-      if ((n.due || '') !== (o.due || '')) diffs.push(`due ${fmtDate(o.due)} → ${fmtDate(n.due)}`);
-      if (diffs.length) logChange(c.id, 'edit', `Edited ${entryText(o).toLowerCase()}: ${diffs.join(', ')}`);
-    });
-    next.filter(n => !old.find(o => o.id === n.id)).forEach(n => logChange(c.id, 'add', `Added ${entryText(n).toLowerCase()} by hand`));
-    S.entries = S.entries.filter(e => e.cid !== c.id).concat(next);
-  }
   ed = null; save(); toast('Saved', true); go('customer', c.id);
 }
 function deleteCustomer(cid) {
   const c = S.customers.find(x => x.id === cid);
-  if (!confirm(`Delete ${c.name} and all their entries?`)) return;
+  const bal0 = balance(cid);
+  if (bal0 > 0) return alert(`${c.name} still owes ${inr(bal0)}. Record the payment first, then you can delete.`);
+  if (bal0 < 0) return alert(`${c.name} has ${inr(-bal0)} advance with you. Settle it first, then you can delete.`);
+  if (!confirm(`Delete ${c.name}? Their past entries will also be removed.`)) return;
   snapshot(); const bal = balance(cid);
   S.customers = S.customers.filter(x => x.id !== cid);
   S.entries = S.entries.filter(e => e.cid !== cid);
   logChange(cid, 'delete', `Deleted customer ${c.name} (balance ${inr(bal)})`);
-  ed = null; save(); toast(`Deleted ${c.name}`, true); go('customers');
+  ed = null; save(); toast(`Deleted ${c.name}`, true); if (view === 'customers') drawCustList(); else go('home');
 }
 
 /* ---------- UPI helpers (up to 5 UPI IDs per shop) ---------- */
@@ -656,7 +854,7 @@ function upiFor(c) {
 function upiLink(u, amt) {
   return u ? `upi://pay?pa=${encodeURIComponent(u.vpa)}&pn=${encodeURIComponent(S.settings.shop)}&am=${amt}&cu=INR` : '';
 }
-function setCustUpi(cid, upiId) { S.customers.find(x => x.id === cid).upiId = upiId; save(); Customer(); }
+function setCustUpi(cid, upiId) { S.customers.find(x => x.id === cid).upiId = upiId; save(); reminderSheet(cid); }
 
 /* ---------- Customer ---------- */
 const MSG = {
@@ -689,61 +887,89 @@ function reminderText(c) {
 }
 function Customer() {
   const c = S.customers.find(x => x.id === param);
+  if (!c) return go('home');
   const b = balance(c.id);
-  const u = upiFor(c);
-  const entries = S.entries.filter(e => e.cid === c.id).sort((a, z) => z.at.localeCompare(a.at));
+  const entries = S.entries.filter(e => e.cid === c.id).sort((a, z) => (z.at.localeCompare(a.at)) || ((z.ts || 0) - (a.ts || 0)));
   $('#app').innerHTML = `
     <div class="row" style="justify-content:space-between">
-      <button class="back" onclick="go('home')">← Home</button>
-      <button class="btn light small" style="margin-bottom:10px" onclick="ed=null;go('edit','${c.id}')">✏️ Edit</button>
+      <button class="back" onclick="go('home')"><svg class="ic"><use href="#i-back"/></svg> Home</button>
+      <button class="btn light small" style="margin-bottom:10px" onclick="ed=null;go('edit','${c.id}')"><svg class="ic"><use href="#i-pen"/></svg> Edit</button>
     </div>
     <div class="card" style="text-align:center">
-      <div style="font-size:20px;font-weight:700">${esc(c.name)}</div>
-      <div class="muted">+91 ${esc(c.phone || 'no phone')}</div>
-      <div class="big ${b <= 0 ? 'green' : ''}" style="margin-top:6px">${b < 0 ? '+' + inr(-b) : inr(b)}</div>
-      <div class="muted">${b > 0 ? (isOverdue(c.id) ? '⚠️ ' + inr(overdueAmt(c.id)) + ' overdue since ' + fmtDate(lastDue(c.id)) : (lastDue(c.id) ? 'Next due ' + fmtDate(lastDue(c.id)) : 'No due date'))  : b < 0 ? 'Advance paid: ' + inr(-b) + ' will be adjusted in the next udhaar' : 'All clear 🎉'}</div>
+      ${av(c.name, '', 'xl')}<div style="font-size:21px;font-weight:800;margin-top:10px;letter-spacing:-.3px">${esc(c.name)}</div>
+      <div class="muted">${c.phone ? `<a href="tel:+91${esc(c.phone)}" style="color:var(--g);text-decoration:none"><svg class="ic"><use href="#i-phone"/></svg> +91 ${esc(c.phone)}</a>` : 'No phone'}</div>
+      <div class="big ${b <= 0 ? 'green' : ''}" style="margin-top:6px">${b < 0 ? '+' + inr(-b) : inr(b)}${b > 0 ? ' <span style="font-size:15px">due</span>' : ''}</div>
+      <div class="muted">${b > 0 ? (isOverdue(c.id) ? '<svg class="ic"><use href="#i-alert"/></svg> ' + inr(overdueAmt(c.id)) + ' overdue since ' + fmtDate(lastDue(c.id)) : (lastDue(c.id) ? 'Next due ' + fmtDate(lastDue(c.id)) : 'No due date')) : b < 0 ? 'Advance paid: ' + inr(-b) + ' will be adjusted in the next udhaar' : 'All clear 🎉'}</div>
     </div>
-    ${b > 0 ? `
-    <div class="card">
-      <b>Send reminder</b>
-      <div class="row" style="margin-top:10px">
-        <select onchange="S.customers.find(x=>x.id==='${c.id}').lang=this.value;save();Customer()">
-          <option value="kn" ${c.lang === 'kn' ? 'selected' : ''}>ಕನ್ನಡ</option>
-          <option value="hi" ${c.lang === 'hi' ? 'selected' : ''}>हिंदी</option>
-          <option value="en" ${c.lang === 'en' ? 'selected' : ''}>English</option>
-        </select>
-        <div class="toggle" style="flex:1">
-          <button class="${tone === 'gentle' ? 'act' : ''}" onclick="tone='gentle';Customer()">Gentle</button>
-          <button class="${tone === 'firm' ? 'act' : ''}" onclick="tone='firm';Customer()">Firm</button>
-        </div>
-      </div>
-      <label>Collect payment on</label>
-      ${(S.settings.upis || []).length ? `
-      <select onchange="setCustUpi('${c.id}', this.value)">
-        ${S.settings.upis.map(x => `<option value="${x.id}" ${u && u.id === x.id ? 'selected' : ''}>${esc(x.label)} · ${esc(x.vpa)}${x.id === S.settings.defaultUpi ? ' (default)' : ''}</option>`).join('')}
-      </select>` : `<div class="muted">No UPI ID yet. <a href="#" onclick="go('settings');return false">Add one in Settings</a></div>`}
-      <button class="btn light" style="margin-top:10px" onclick="aiReminder('${c.id}')">✨ Write with AI</button>
-      <textarea id="msg" style="margin-top:10px">${esc(reminderText(c))}</textarea>
-      <a class="btn wa" style="margin-top:10px" href="#" onclick="sendWA('${c.id}');return false">Send on WhatsApp</a>
-    </div>` : ''}
-    <div class="card">
-      <b>Record payment</b>
-      <div class="row" style="margin-top:10px">
-        <input type="number" id="payAmt" placeholder="Amount" value="${b > 0 ? b : ''}">
-        <button class="btn small" onclick="recordPay('${c.id}')">Received</button>
-      </div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn red big2" onclick="newEntry('${c.id}','credit')">+ Give Udhaar</button>
+      <button class="btn big2" onclick="newEntry('${c.id}','payment')"><svg class="ic"><use href="#i-check"/></svg> Got Payment</button>
     </div>
+    ${b > 0 ? `<button class="btn light" style="margin-bottom:14px" onclick="reminderSheet('${c.id}')"><svg class="ic"><use href="#i-chat"/></svg> Send reminder</button>` : ''}
     <div class="card">
       <b>Khata</b>
       <div class="tl" style="margin-top:12px">
-        ${entries.map(e => `<div>
-          <b style="color:${e.type === 'credit' ? '#b3261e' : '#0f7b4a'}">${e.type === 'credit' ? '+ ' : '− '}${inr(e.amount)}</b>
-          <span class="muted"> · ${fmtDate(e.at)} · ${e.type === 'credit' ? 'Udhaar' : 'Paid'}</span>
-          ${e.items.length ? `<div class="muted">${e.items.map(i => `${esc(i.name)} ${i.qty}${esc(i.unit)}`).join(', ')}</div>` : ''}
+        ${entries.map(e => `<div style="display:flex;align-items:center;gap:10px;min-height:40px">
+          <div style="flex:1;min-width:0">
+          <b style="color:${e.type === 'credit' ? 'var(--owe)' : 'var(--g)'}">${e.type === 'credit' ? '+ ' : '− '}${inr(e.amount)}</b>
+          <span class="muted"> · ${fmtDate(e.at)} · ${e.type === 'credit' ? 'Udhaar' + (e.due ? ', due ' + fmtDate(e.due) : '') : 'Paid'}</span>
+          ${e.items && e.items.length ? `<div class="muted">${e.items.map(i => esc(i.name) + (i.qty && i.qty !== 1 || i.unit ? ' ' + (i.qty || '') + esc(i.unit || '') : '')).join(', ')}</div>` : ''}
+          </div>
+          <button class="pb-btn" title="Edit entry" style="width:38px;height:38px;flex:none;font-size:16px" onclick="editEntry('${e.id}')"><svg class="ic"><use href="#i-pen"/></svg></button>
         </div>`).join('') || '<div class="muted">No entries yet</div>'}
       </div>
     </div>
-    ${(() => { const h = (S.log || []).filter(l => l.cid === c.id).slice(-20).reverse(); return h.length ? `<details class="card"><summary><b>🕘 Change history (${h.length})</b></summary><div style="margin-top:8px">${h.map(l => `<div class="hist">${l.action === 'edit' ? '✏️' : l.action === 'delete' ? '🗑️' : '➕'} ${esc(l.text)} · ${fmtStamp(l.ts)}</div>`).join('')}</div></details>` : ''; })()}`;
+    ${(() => { const h = (S.log || []).filter(l => l.cid === c.id).slice(-20).reverse(); return h.length ? `<details class="card"><summary><b><svg class="ic"><use href="#i-clock"/></svg> Change history (${h.length})</b></summary><div style="margin-top:8px">${h.map(l => `<div class="hist">${l.action === 'edit' ? '<svg class="ic"><use href="#i-pen"/></svg>' : l.action === 'delete' ? '<svg class="ic"><use href="#i-trash"/></svg>' : '<svg class="ic"><use href="#i-plus"/></svg>'} ${esc(l.text)} · ${fmtStamp(l.ts)}</div>`).join('')}</div></details>` : ''; })()}`;
+}
+/* Reminder lives in a sheet, so the ledger stays clean. UPI is asked for here, the first time it's needed. */
+function reminderSheet(cid) {
+  const c = S.customers.find(x => x.id === cid), u = upiFor(c), upis = S.settings.upis || [];
+  openSheet(`<h3><svg class="ic"><use href="#i-chat"/></svg> Reminder to ${esc(c.name)}</h3>
+    <label>Language</label>
+    <div>
+      <select onchange="S.customers.find(x=>x.id==='${cid}').lang=this.value;save();refreshMsg('${cid}')">
+        <option value="kn" ${c.lang === 'kn' ? 'selected' : ''}>ಕನ್ನಡ</option>
+        <option value="hi" ${c.lang === 'hi' ? 'selected' : ''}>हिंदी</option>
+        <option value="en" ${c.lang === 'en' ? 'selected' : ''}>English</option>
+      </select>
+      <label>Tone</label>
+      <div class="toggle">
+        <button id="tnGentle" class="${tone === 'gentle' ? 'act' : ''}" onclick="setTone('${cid}','gentle')">Gentle</button>
+        <button id="tnFirm" class="${tone === 'firm' ? 'act' : ''}" onclick="setTone('${cid}','firm')">Firm</button>
+      </div>
+    </div>
+    ${upis.length ? (upis.length > 1 ? `<label>Collect payment on</label><select onchange="setCustUpi('${cid}', this.value)">
+      ${upis.map(x => `<option value="${x.id}" ${u && u.id === x.id ? 'selected' : ''}>${esc(x.label)} · ${esc(x.vpa)}</option>`).join('')}</select>` : '') : `
+      <div style="background:var(--info-bg);border-radius:10px;padding:10px;margin-top:10px">
+        <b style="font-size:14px">Add your UPI ID so customers can pay in one tap</b>
+        <div class="row" style="margin-top:8px"><input id="qUpi" placeholder="e.g. shop@okaxis"><button class="btn small" onclick="addFirstUpi('${cid}')">Add</button></div>
+        <div class="hint">Optional. You can skip this.</div>
+      </div>`}
+    ${S.settings.key ? `<button class="btn light" style="margin-top:10px" onclick="aiReminder('${cid}')"><svg class="ic"><use href="#i-sparkle"/></svg> Write with AI</button>` : ''}
+    <textarea id="msg" style="margin-top:10px">${esc(reminderText(c))}</textarea>
+    <div class="row" style="margin-top:10px">
+      <a class="btn wa" href="#" onclick="sendWA('${cid}');return false">WhatsApp</a>
+      <a class="btn light" href="#" onclick="sendSMS('${cid}');return false">SMS</a>
+    </div>`);
+}
+// Update the message in place, so the sheet doesn't jump.
+function refreshMsg(cid) { const c = S.customers.find(x => x.id === cid), m = $('#msg'); if (c && m) m.value = reminderText(c); }
+function setTone(cid, t) {
+  tone = t;
+  const g = $('#tnGentle'), f = $('#tnFirm');
+  if (g) g.className = t === 'gentle' ? 'act' : ''; if (f) f.className = t === 'firm' ? 'act' : '';
+  refreshMsg(cid);
+}
+function addFirstUpi(cid) {
+  const v = ($('#qUpi').value || '').trim();
+  if (!VPA_RE.test(v)) return toast(`"${v}" doesn't look like a UPI ID`);
+  const id = uid(); S.settings.upis = [{ id, label: 'UPI 1', vpa: v }]; S.settings.defaultUpi = id; save();
+  toast('UPI ID saved'); reminderSheet(cid);
+}
+function sendSMS(cid) {
+  const c = S.customers.find(x => x.id === cid);
+  if (!c.phone) return toast('Add a phone number with Edit first');
+  location.href = `sms:+91${c.phone}?body=${encodeURIComponent($('#msg').value)}`;
 }
 async function aiReminder(cid) {
   if (!S.settings.key) { toast('Add your Gemini key in Settings first'); return go('settings'); }
@@ -789,10 +1015,10 @@ function recordPay(cid) {
 function upiEditor(upis, def, scope) {
   return `
     ${upis.map((u, i) => `
-      <div class="card" style="padding:12px;margin-bottom:8px;background:#f4f8f5">
+      <div class="card" style="padding:12px;margin-bottom:8px;background:var(--soft)">
         <div class="row">
           <input placeholder="Label (e.g. GPay, PhonePe, Shop current a/c)" value="${esc(u.label)}" oninput="${scope}.upis[${i}].label=this.value">
-          ${upis.length > 1 ? `<button class="btn light small" onclick="${scope}.upis.splice(${i},1);${scope}Fix();${scope}Render()">✕</button>` : ''}
+          ${upis.length > 1 ? `<button class="btn light small" onclick="${scope}.upis.splice(${i},1);${scope}Fix();${scope}Render()"><svg class="ic"><use href="#i-x"/></svg></button>` : ''}
         </div>
         <input style="margin-top:8px" placeholder="UPI ID, e.g. sharmakirana@okaxis" value="${esc(u.vpa)}" oninput="${scope}.upis[${i}].vpa=this.value.trim()">
         <label style="display:flex;gap:8px;align-items:center;margin-top:8px">
@@ -817,8 +1043,8 @@ window.addEventListener('appinstalled', () => { installEvt = null; toast('Baaki 
 function installCard() {
   if (isStandalone() || S.settings.hideInstall) return '';
   const later = `<div class="hint" style="text-align:center;cursor:pointer" onclick="S.settings.hideInstall=true;_save();render()">Later</div>`;
-  if (installEvt) return `<div class="card" style="background:#e9f6ef"><b>📲 Install Baaki Book</b><div class="muted" style="margin:4px 0 10px">Open it from your home screen like any app, even offline.</div><button class="btn" onclick="doInstall()">Install app</button>${later}</div>`;
-  if (isIOS()) return `<div class="card" style="background:#e9f6ef"><b>📲 Add Baaki Book to your home screen</b><div class="muted" style="margin:4px 0 6px">In Safari, tap the Share button <b>⬆︎</b>, then <b>Add to Home Screen</b>.</div>${later}</div>`;
+  if (installEvt) return `<div class="card" style="background:var(--g2)"><b><svg class="ic"><use href="#i-install"/></svg> Install Baaki Book</b><div class="muted" style="margin:4px 0 10px">Open it from your home screen like any app, even offline.</div><button class="btn" onclick="doInstall()">Install app</button>${later}</div>`;
+  if (isIOS()) return `<div class="card" style="background:var(--g2)"><b><svg class="ic"><use href="#i-install"/></svg> Add Baaki Book to your home screen</b><div class="muted" style="margin:4px 0 6px">In Safari, tap the Share button <b><svg class="ic"><use href="#i-upload"/></svg></b>, then <b>Add to Home Screen</b>.</div>${later}</div>`;
   return '';
 }
 async function doInstall() { if (!installEvt) return; installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; if (r.outcome !== 'accepted') toast('You can install it later from the browser menu'); render(); }
@@ -829,29 +1055,75 @@ const cleanPhone = p => { const d = String(p || '').replace(/\D/g, ''); return d
 const defLang = () => ({ 'kn-IN': 'kn', 'hi-IN': 'hi' })[S.settings.lang] || 'en';
 function splitName(n) { const parts = String(n || '').trim().split(/\s+/).filter(Boolean).map(cap); return { first: parts[0] || '', last: parts.slice(1).join(' ') }; }
 async function importContacts() {
+  if (!canPickContacts()) { vcfHelp(); return; }
   let picked;
-  try { picked = await navigator.contacts.select(['name', 'tel'], { multiple: true }); } catch (e) { return toast('Could not open contacts'); }
+  try { picked = await navigator.contacts.select(['name', 'tel'], { multiple: true }); } catch (e) { return vcfHelp(); }
   if (!picked || !picked.length) return;
+  addContacts(picked.map(p => ({ name: (p.name || [])[0], tel: (p.tel || [])[0] })));
+}
+function addContacts(list) {
   let added = 0, skipped = 0;
-  picked.forEach(p => {
-    const { first, last } = splitName((p.name || [])[0]);
-    const phone = cleanPhone((p.tel || [])[0]);
+  list.forEach(p => {
+    const { first, last } = splitName(p.name);
+    const phone = cleanPhone(p.tel);
     if (!first) { skipped++; return; }
     const name = fullName({ first, last });
     if (S.customers.some(x => (phone && cleanPhone(x.phone) === phone) || x.name.toLowerCase() === name.toLowerCase())) { skipped++; return; }
     S.customers.push({ id: uid(), first, last, name, phone, lang: defLang() }); added++;
   });
   save();
-  toast(`Added ${added} customer${added === 1 ? '' : 's'}` + (skipped ? `, skipped ${skipped} already in khata` : ''));
+  toast(`Added ${added} customer${added === 1 ? '' : 's'}` + (skipped ? `, skipped ${skipped}` : ''));
   render();
 }
+/* iPhone, Firefox and desktop have no contact picker: export contacts as a .vcf file and pick it here. */
+function vcfHelp() {
+  openSheet(`<h3><svg class="ic"><use href="#i-contacts"/></svg> Import contacts</h3>
+    <div class="muted" style="margin:6px 0 12px">On Chrome for Android, the phonebook opens directly. On other phones, share or export your contacts as a <b>.vcf</b> file first, then pick that file.</div>
+    <div class="muted" style="margin-bottom:12px">iPhone: Contacts → pick a contact or list → Share → Save to Files.<br>Android: Contacts → Settings → Export → .vcf file.</div>
+    <button class="btn" onclick="closeSheet();document.getElementById('vcfFile').click()">Choose .vcf file</button>
+    <button class="btn light" style="margin-top:8px" onclick="closeSheet()">Cancel</button>`);
+}
+function parseVcf(text) {
+  const out = [];
+  String(text).replace(/\r?\n[ \t]/g, '').split(/BEGIN:VCARD/i).slice(1).forEach(card => {
+    const fn = (card.match(/^FN[^:]*:(.*)$/im) || [])[1];
+    const n = (card.match(/^N[^:]*:(.*)$/im) || [])[1];
+    const tel = (card.match(/^(?:item\d+\.)?TEL[^:]*:(.*)$/im) || [])[1];
+    const name = (fn || (n ? n.split(';').slice(0, 2).reverse().join(' ') : '')).replace(/\\,/g, ',').trim();
+    if (name) out.push({ name, tel: tel || '' });
+  });
+  return out;
+}
+function importVcf(file) {
+  if (!file) return;
+  file.text().then(t => { const list = parseVcf(t); if (!list.length) return toast('No contacts found in that file'); addContacts(list); }).catch(() => toast('Could not read that file'));
+}
 async function pickOneContact() {
+  if (!canPickContacts()) return toast('Phonebook pick works in Chrome on Android. Type the details here.');
   let picked;
   try { picked = await navigator.contacts.select(['name', 'tel'], { multiple: false }); } catch (e) { return toast('Could not open contacts'); }
   if (!picked || !picked.length) return;
   const { first, last } = splitName((picked[0].name || [])[0]);
-  Object.assign(ed, { first: first || ed.first, last: last || ed.last, phone: cleanPhone((picked[0].tel || [])[0]) || ed.phone });
+  const ph = cleanPhone((picked[0].tel || [])[0]);
+  const ex = S.customers.find(x => ph && cleanPhone(x.phone) === ph);
+  if (ex) toast(`${ex.name} already has this number`);
+  Object.assign(ed, { first: first || ed.first, last: last || ed.last, phone: ph || ed.phone });
   EditCustomer();
+}
+// New entry: pick one phonebook contact. Existing customer (same phone or name) is selected; otherwise filled in as new.
+async function pickContactForEntry() {
+  if (!canPickContacts()) return toast('Phonebook pick works in Chrome on Android. Type the name here.');
+  let picked;
+  try { picked = await navigator.contacts.select(['name', 'tel'], { multiple: false }); } catch (e) { return toast('Could not open contacts'); }
+  if (!picked || !picked.length) return;
+  keepDraft();
+  const { first, last } = splitName((picked[0].name || [])[0]);
+  const phone = cleanPhone((picked[0].tel || [])[0]);
+  const name = fullName({ first: first || '', last: last || '' }).toLowerCase();
+  const ex = S.customers.find(x => (phone && cleanPhone(x.phone) === phone) || (name && x.name.toLowerCase() === name));
+  if (ex) { draft.cid = ex.id; draft.addNew = false; }
+  else { draft.cid = null; draft.addNew = true; draft.newFirst = first || ''; draft.newLast = last || ''; draft.newPhone = phone || ''; }
+  Confirm();
 }
 
 /* ---------- Onboarding ---------- */
@@ -859,56 +1131,26 @@ let ob = null;
 function obFix() { if (!ob.upis.find(u => u.id === ob.defaultUpi)) ob.defaultUpi = ob.upis[0] && ob.upis[0].id; }
 function obRender() { Onboarding(); }
 function Onboarding() {
-  if (!ob) {
-    const s = S.settings;
-    const upis = (s.upis && s.upis.length) ? s.upis.map(u => ({ ...u })) : [{ id: uid(), label: '', vpa: '' }];
-    ob = { step: 1, owner: s.owner || '', shop: s.shop || '', lang: s.lang || 'en-IN', upis, defaultUpi: s.defaultUpi || upis[0].id, key: s.key || '' };
-  }
-  const dots = [1, 2, 3].map(n => `<span style="display:inline-block;width:${n === ob.step ? 22 : 8}px;height:8px;border-radius:8px;background:${n <= ob.step ? '#0f7b4a' : '#cfd8d3'};margin:0 3px"></span>`).join('');
-  let body = '';
-  if (ob.step === 1) body = `
-    <div style="font-size:22px;font-weight:700">ನಮಸ್ಕಾರ! 🙏</div>
-    <div class="muted" style="margin-top:4px">Let's set up your digital khata in under a minute.</div>
-    ${cloudOn() && !cloudUser ? `<div style="margin:14px 0 4px">${gBtn('Already have a khata? Restore it')}</div><div class="hint" style="text-align:center">New here? Fill in below.</div>` : ''}
-    <label>Your name</label><input value="${esc(ob.owner)}" placeholder="e.g. Ravi Sharma" oninput="ob.owner=this.value">
-    <label>Shop name</label><input value="${esc(ob.shop)}" placeholder="e.g. Sharma Kirana Store" oninput="ob.shop=this.value">
-    <label>Language you'll speak in</label>
-    <select onchange="ob.lang=this.value">
-      <option value="en-IN" ${ob.lang === 'en-IN' ? 'selected' : ''}>English / Hinglish</option>
-      <option value="kn-IN" ${ob.lang === 'kn-IN' ? 'selected' : ''}>ಕನ್ನಡ Kannada</option>
-      <option value="hi-IN" ${ob.lang === 'hi-IN' ? 'selected' : ''}>हिंदी Hindi</option>
-    </select>`;
-  if (ob.step === 2) body = `
-    <div style="font-size:20px;font-weight:700">Where should customers pay you?</div>
-    <div class="muted" style="margin:4px 0 12px">Add up to ${MAX_UPI} UPI IDs. You can choose which one goes in each customer's reminder.</div>
-    ${upiEditor(ob.upis, ob.defaultUpi, 'ob')}`;
-  if (ob.step === 3) body = `
-    <div style="font-size:20px;font-weight:700">Turn on AI ✨</div>
-    <div class="muted" style="margin-top:4px">Paste a free Gemini API key so the app understands your voice in Kannada, Hindi or Hinglish. You can skip this and add it later.</div>
-    <label>Gemini API key (free at aistudio.google.com)</label>
-    <input type="password" value="${esc(ob.key)}" placeholder="Optional" oninput="ob.key=this.value.trim()">`;
+  if (!ob) { const s = S.settings; ob = { step: 1, owner: s.owner || '', shop: s.shop || '', lang: s.lang || 'en-IN' }; }
   $('#app').innerHTML = `
-    <div style="text-align:center;margin:6px 0 14px">${dots}</div>
-    <div class="card">${body}</div>
-    <div class="row">
-      ${ob.step > 1 ? `<button class="btn light" onclick="ob.step--;Onboarding()">Back</button>` : ''}
-      <button class="btn" onclick="obNext()">${ob.step < 3 ? 'Next' : 'Start my khata'}</button>
-    </div>`;
+    <div class="card">
+      <div style="font-size:22px;font-weight:700">ನಮಸ್ಕಾರ! नमस्ते! 🙏</div>
+      <div class="muted" style="margin-top:4px">Set up your khata in 15 seconds.</div>
+      ${cloudOn() && !cloudUser ? `<div style="margin:14px 0 4px">${gBtn('Already have a khata? Restore it')}</div><div class="hint" style="text-align:center">New here? Fill in below.</div>` : ''}
+      <label>Shop name</label><input value="${esc(ob.shop)}" placeholder="e.g. Sharma Kirana Store" oninput="ob.shop=this.value">
+      <label>Your name (optional)</label><input value="${esc(ob.owner)}" placeholder="e.g. Ravi" oninput="ob.owner=this.value">
+      <label>Language</label>
+      <div class="toggle">
+        ${[['en-IN', 'English'], ['kn-IN', 'ಕನ್ನಡ'], ['hi-IN', 'हिंदी']].map(([k, l]) => `<button class="${ob.lang === k ? 'act' : ''}" onclick="ob.lang='${k}';Onboarding()">${l}</button>`).join('')}
+      </div>
+    </div>
+    <button class="btn" onclick="obNext()">Start my khata</button>`;
 }
 function obNext() {
-  if (ob.step === 1) {
-    if (!ob.owner.trim() || !ob.shop.trim()) return toast('Please add your name and shop name');
-  }
-  if (ob.step === 2) {
-    const v = validUpis(ob.upis);
-    if (!v) return;
-    if (!v.length) return toast('Add at least one UPI ID');
-    ob.upis = v; obFix();
-  }
-  if (ob.step < 3) { ob.step++; return Onboarding(); }
-  Object.assign(S.settings, { owner: ob.owner.trim(), shop: ob.shop.trim(), lang: ob.lang, upis: ob.upis, defaultUpi: ob.defaultUpi, key: ob.key });
+  if (!ob.shop.trim()) return toast('Please add your shop name');
+  Object.assign(S.settings, { owner: ob.owner.trim(), shop: ob.shop.trim(), lang: ob.lang, upis: S.settings.upis || [], defaultUpi: S.settings.defaultUpi || null });
   S.onboarded = true; ob = null; save();
-  toast(`Welcome, ${S.settings.owner}!`);
+  toast(S.settings.owner ? `Welcome, ${S.settings.owner}!` : 'Welcome!');
   if (cloudUser) cloudPush();
   go('home');
 }
@@ -917,51 +1159,73 @@ function obNext() {
 let st = null;
 function stFix() { if (!st.upis.find(u => u.id === st.defaultUpi)) st.defaultUpi = st.upis[0] && st.upis[0].id; }
 function stRender() { Settings(); }
+/* Settings is a simple list; each row opens its own page. Back returns to the list. */
 function Settings() {
-  const s = S.settings;
+  const s = S.settings, sec = param;
   if (!st) st = { upis: (s.upis || []).map(u => ({ ...u })), defaultUpi: s.defaultUpi };
-  if (!st.upis.length) { st.upis.push({ id: uid(), label: '', vpa: '' }); stFix(); }
-  $('#app').innerHTML = `
-    <button class="back" onclick="st=null;go('home')">← Home</button>
-    <div class="card">
-      <label>Your name</label><input id="sOwner" value="${esc(s.owner || '')}">
+  const back = `<button class="back" onclick="st=null;go(${sec ? `'settings'` : `'home'`})"><svg class="ic"><use href="#i-back"/></svg> ${sec ? 'Settings' : 'Home'}</button>`;
+  if (!sec) {
+    const n = (s.upis || []).length;
+    $('#app').innerHTML = back + `
+      <div class="card" style="padding:4px 14px">
+        <div class="setrow" onclick="st=null;go('customers')"><span><svg class="ic"><use href="#i-users"/></svg> My customers</span><span class="muted">${S.customers.length} ›</span></div>
+      </div>
+      <div class="card" style="padding:4px 14px">
+        ${[['shop', '<svg class="ic"><use href="#i-store"/></svg> Shop details', esc(s.shop || '')], ['upi', '<svg class="ic"><use href="#i-card"/></svg> UPI IDs', n ? n + ' saved' : 'Not set'], ['nudge', '<svg class="ic"><use href="#i-bell"/></svg> Daily reminder', s.nudge ? 'On, ' + (s.nudgeTime || '10:00') : 'Off'], ['backup', '<svg class="ic"><use href="#i-archive"/></svg> Backup & restore', ''], ['advanced', '<svg class="ic"><use href="#i-sliders"/></svg> Advanced', '']]
+          .map(([k, l, v]) => `<div class="setrow" onclick="st=null;go('settings','${k}')"><span>${l}</span><span class="muted">${v} ›</span></div>`).join('')}
+      </div>
+      <button class="btn light" style="margin-top:6px" onclick="if(confirm('Erase everything on this phone and start again? Save a backup file first if you need it.')){localStorage.removeItem(KEY);S=seed();st=null;go('onboarding')}">Start over</button>`;
+    return;
+  }
+  let body = '';
+  if (sec === 'shop') body = `<div class="card"><b><svg class="ic"><use href="#i-store"/></svg> Shop details</b>
       <label>Shop name</label><input id="sShop" value="${esc(s.shop)}">
+      <label>Your name (optional)</label><input id="sOwner" value="${esc(s.owner || '')}">
       <label>Voice language</label>
       <select id="sLang">
-        <option value="en-IN" ${s.lang === 'en-IN' ? 'selected' : ''}>English / Hinglish (India)</option>
+        <option value="en-IN" ${s.lang === 'en-IN' ? 'selected' : ''}>English / Hinglish</option>
         <option value="kn-IN" ${s.lang === 'kn-IN' ? 'selected' : ''}>ಕನ್ನಡ Kannada</option>
         <option value="hi-IN" ${s.lang === 'hi-IN' ? 'selected' : ''}>हिंदी Hindi</option>
-      </select>
-      <div class="hint">Kannada or Hindi speech works best with a Gemini key. Without one, speak in English or Hinglish.</div>
-      <label>Gemini API key (optional, free at aistudio.google.com)</label><input id="sKey" type="password" value="${esc(s.key)}" placeholder="Paste key to enable AI">
-      <label>Gemini model</label><input id="sModel" value="${esc(s.model)}">
-    </div>
-    <div class="card">
-      <b>🔔 Daily nudge</b>
-      <div class="muted" style="margin:4px 0 10px">A phone notification each day, even when there's little udhaar to chase: who's due, who's overdue, or a reminder to log today's udhaar.</div>
+      </select></div>
+    <button class="btn" onclick="saveSec('shop')">Save</button>`;
+  if (sec === 'upi') { if (!st.upis.length) st.upis.push({ id: uid(), label: '', vpa: '' });
+    body = `<div class="card"><b><svg class="ic"><use href="#i-card"/></svg> UPI IDs</b>
+      <div class="muted" style="margin:4px 0 10px">Added to reminders so customers can pay in one tap. Up to ${MAX_UPI}.</div>
+      ${upiEditor(st.upis, st.defaultUpi, 'st')}</div>
+    <button class="btn" onclick="saveSec('upi')">Save</button>`; }
+  if (sec === 'nudge') body = `<div class="card"><b><svg class="ic"><use href="#i-bell"/></svg> Daily reminder</b>
+      <div class="muted" style="margin:4px 0 10px">A phone notification each day: who's due, who's overdue.</div>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sNudge" style="width:auto" ${s.nudge ? 'checked' : ''} onchange="if(this.checked) askNotify()"> Remind me every day</label>
       <label>At</label><input type="time" id="sNudgeTime" value="${s.nudgeTime || '10:00'}">
       <button class="btn light small" style="margin-top:10px" onclick="askNotify().then(ok => ok && showNudge(true))">Send a test notification</button>
-      <div class="hint">${notifyHint()}</div>
-    </div>
-    ${cloudCard()}
-    <div class="card">
-      <b>UPI IDs</b>
-      <div class="muted" style="margin:4px 0 10px">Up to ${MAX_UPI}. Pick one per customer on their page.</div>
-      ${upiEditor(st.upis, st.defaultUpi, 'st')}
-    </div>
-    <button class="btn" onclick="saveSettings()">Save</button>
-    <button class="btn light" style="margin-top:10px" onclick="if(confirm('Erase everything on this phone and start onboarding again?'+(cloudUser?' Your cloud backup stays safe.':''))){localStorage.removeItem(KEY);S=seed();st=null;if(cloudUser)fb.A.signOut(fb.auth);go('onboarding')}">Start over</button>`;
+      <div class="hint">${notifyHint()}</div></div>
+    <button class="btn" onclick="saveSec('nudge')">Save</button>`;
+  if (sec === 'backup') body = `<div class="card"><b><svg class="ic"><use href="#i-archive"/></svg> Backup & restore</b>
+      <div class="muted" style="margin:4px 0 12px">Your khata lives on this phone. Save a backup file every week and keep it on WhatsApp, Drive or email. To move to a new phone, restore that file there.</div>
+      <button class="btn" onclick="exportKhata()"><svg class="ic"><use href="#i-download"/></svg> Save backup file</button>
+      <button class="btn light" style="margin-top:8px" onclick="document.getElementById('impFile').click()"><svg class="ic"><use href="#i-upload"/></svg> Restore from file</button>
+      <input type="file" id="impFile" accept="application/json,.json" style="display:none" onchange="importKhata(this.files[0])">
+      <div class="hint">${S.settings.lastExport ? 'Last backup file: ' + fmtDate(S.settings.lastExport) : 'No backup file saved yet.'} Online Google backup is coming in the next version.</div></div>`;
+  if (sec === 'advanced') body = `<div class="card"><b><svg class="ic"><use href="#i-sliders"/></svg> Advanced</b>
+      <div class="hint">Optional AI voice for Kannada and Hindi. Leave empty to use the phone's own speech.</div>
+      <label>Gemini API key</label><input id="sKey" type="password" value="${esc(s.key)}" placeholder="Optional">
+      <label>Gemini model</label><input id="sModel" value="${esc(s.model)}"></div>
+    <button class="btn" onclick="saveSec('advanced')">Save</button>`;
+  $('#app').innerHTML = back + body;
 }
-function saveSettings() {
-  const v = validUpis(st.upis);
-  if (!v) return;
-  if (!v.length) return toast('Keep at least one UPI ID');
-  st.upis = v; stFix();
-  Object.assign(S.settings, { owner: $('#sOwner').value.trim(), shop: $('#sShop').value.trim(), lang: $('#sLang').value, key: $('#sKey').value.trim(), model: $('#sModel').value.trim() || 'gemini-3.5-flash-lite', nudge: $('#sNudge').checked, nudgeTime: $('#sNudgeTime').value || '10:00', upis: st.upis, defaultUpi: st.defaultUpi });
-  const ids = new Set(st.upis.map(u => u.id));
-  S.customers.forEach(c => { if (c.upiId && !ids.has(c.upiId)) delete c.upiId; });
-  st = null; save(); toast('Saved'); go('home');
+function saveSec(sec) {
+  const s = S.settings;
+  if (sec === 'shop') { const shop = $('#sShop').value.trim(); if (!shop) return toast('Shop name cannot be empty'); Object.assign(s, { shop, owner: $('#sOwner').value.trim(), lang: $('#sLang').value }); }
+  if (sec === 'upi') {
+    const v = validUpis(st.upis); if (!v) return;
+    st.upis = v; if (v.length) stFix(); else st.defaultUpi = null;
+    s.upis = st.upis; s.defaultUpi = st.defaultUpi;
+    const ids = new Set(st.upis.map(u => u.id));
+    S.customers.forEach(c => { if (c.upiId && !ids.has(c.upiId)) delete c.upiId; });
+  }
+  if (sec === 'nudge') Object.assign(s, { nudge: $('#sNudge').checked, nudgeTime: $('#sNudgeTime').value || '10:00' });
+  if (sec === 'advanced') Object.assign(s, { key: $('#sKey').value.trim(), model: $('#sModel').value.trim() || 'gemini-3.5-flash-lite' });
+  st = null; save(); toast('Saved'); go('settings');
 }
 
 /* ---------- Cloud backup: Google sign-in + Firestore ----------
@@ -977,7 +1241,8 @@ const FIREBASE_CONFIG = {
 };
 const FB_VER = '13.4.0';
 let fb = null, cloudUser = null, cloudState = 'off', cloudTimer = null;
-const cloudOn = () => !!FIREBASE_CONFIG;
+const CLOUD_ENABLED = false; // Google online backup comes in the next version
+const cloudOn = () => CLOUD_ENABLED && !!FIREBASE_CONFIG;
 const ago = t => { if (!t) return 'never'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
 // What goes to the cloud: the whole khata except this phone's private bits (Gemini key, nudge timing).
 function packKhata() {
@@ -1086,15 +1351,15 @@ function refreshCloudUI() { const el = document.getElementById('cloudStatus'); i
 const gBtn = (label, extra = '') => `<button class="btn light" style="display:flex;gap:10px;align-items:center;justify-content:center;${extra}" onclick="cloudSignIn()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>${label}</button>`;
 function cloudCard() {
   return `<div class="card">
-      <b>☁️ Backup &amp; restore</b>
+      <b><svg class="ic"><use href="#i-cloud"/></svg> Backup &amp; restore</b>
       <div class="muted" id="cloudStatus" style="margin:4px 0 10px">${cloudOn() ? cloudStatusText() : 'Cloud backup is not switched on in this build. You can still save a backup file.'}</div>
       ${cloudOn() ? (cloudUser
         ? `<div class="hint" style="margin:0 0 10px">Signed in as <b>${esc(cloudUser.email || cloudUser.displayName || '')}</b>. Every change backs up on its own. On a new phone, sign in with the same Google account.</div>
            <div class="row"><button class="btn small" onclick="cloudPush().then(()=>toast(cloudState==='idle'?'Backed up':cloudStatusText()))">Back up now</button><button class="btn light small" onclick="cloudRestoreNow()">Restore</button><button class="btn light small" onclick="cloudSignOut()">Sign out</button></div>`
         : gBtn('Sign in with Google')) : ''}
       <div class="row" style="margin-top:10px">
-        <button class="btn light small" onclick="exportKhata()">⬇️ Save backup file</button>
-        <button class="btn light small" onclick="document.getElementById('impFile').click()">⬆️ Restore from file</button>
+        <button class="btn light small" onclick="exportKhata()"><svg class="ic"><use href="#i-download"/></svg> Save backup file</button>
+        <button class="btn light small" onclick="document.getElementById('impFile').click()"><svg class="ic"><use href="#i-upload"/></svg> Restore from file</button>
       </div>
       <input type="file" id="impFile" accept="application/json,.json" style="display:none" onchange="importKhata(this.files[0])">
     </div>`;
@@ -1104,7 +1369,7 @@ function exportKhata() {
   const blob = new Blob([packKhata()], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = `baaki-book-${(S.settings.shop || 'backup').replace(/\W+/g, '-').toLowerCase()}-${todayISO()}.json`;
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Backup file saved');
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); S.settings.lastExport = todayISO(); save(); toast('Backup file saved');
 }
 function importKhata(file) {
   if (!file) return;
