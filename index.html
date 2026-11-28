@@ -855,6 +855,28 @@ function upiLink(u, amt) {
   return u ? `upi://pay?pa=${encodeURIComponent(u.vpa)}&pn=${encodeURIComponent(S.settings.shop)}&am=${amt}&cu=INR` : '';
 }
 function setCustUpi(cid, upiId) { S.customers.find(x => x.id === cid).upiId = upiId; save(); reminderSheet(cid); }
+// UPI chosen in the reminder sheet: for this message only. The customer's usual UPI is not changed.
+let sheetUpi = null;
+function pickSheetUpi(cid, v) {
+  const box = $('#rUpiNew');
+  if (v === '__new') { if (box) box.style.display = ''; const i = $('#rUpiIn'); if (i) i.focus(); return; }
+  if (box) box.style.display = 'none';
+  if (v === '__tmp') return;
+  const x = (S.settings.upis || []).find(u => u.id === v);
+  if (x) { sheetUpi = { ...x, cid }; refreshMsg(cid); }
+}
+function useOtherUpi(cid) {
+  const v = ($('#rUpiIn').value || '').trim();
+  if (!VPA_RE.test(v)) return toast(`"${v}" doesn't look like a UPI ID`);
+  const list = S.settings.upis = S.settings.upis || [];
+  let x = list.find(u => u.vpa.toLowerCase() === v.toLowerCase());
+  if (!x && $('#rUpiSave') && $('#rUpiSave').checked) {
+    if (list.length >= MAX_UPI) return toast(`You can save up to ${MAX_UPI} UPI IDs. Untick "save" to use it just this time.`);
+    x = { id: uid(), label: 'UPI ' + (list.length + 1), vpa: v }; list.push(x); save(); toast('UPI ID saved');
+  }
+  sheetUpi = x ? { ...x, cid } : { vpa: v, cid, temp: true };
+  reminderSheet(cid, true);
+}
 
 /* ---------- Customer ---------- */
 const MSG = {
@@ -875,7 +897,7 @@ const MSG = {
   }
 };
 function messageTail(c, body) {
-  const L = MSG[c.lang || 'en'], u = upiFor(c), b = balance(c.id);
+  const L = MSG[c.lang || 'en'], u = (sheetUpi && sheetUpi.cid === c.id) ? sheetUpi : upiFor(c), b = balance(c.id);
   let out = body;
   if (u) out += `\n${L.pay}: ${u.vpa}\n${upiLink(u, b)}`;
   if (S.settings.owner) out += `\n- ${S.settings.owner}, ${S.settings.shop}`;
@@ -922,8 +944,9 @@ function Customer() {
     ${(() => { const h = (S.log || []).filter(l => l.cid === c.id).slice(-20).reverse(); return h.length ? `<details class="card"><summary><b><svg class="ic"><use href="#i-clock"/></svg> Change history (${h.length})</b></summary><div style="margin-top:8px">${h.map(l => `<div class="hist">${l.action === 'edit' ? '<svg class="ic"><use href="#i-pen"/></svg>' : l.action === 'delete' ? '<svg class="ic"><use href="#i-trash"/></svg>' : '<svg class="ic"><use href="#i-plus"/></svg>'} ${esc(l.text)} · ${fmtStamp(l.ts)}</div>`).join('')}</div></details>` : ''; })()}`;
 }
 /* Reminder lives in a sheet, so the ledger stays clean. UPI is asked for here, the first time it's needed. */
-function reminderSheet(cid) {
-  const c = S.customers.find(x => x.id === cid), u = upiFor(c), upis = S.settings.upis || [];
+function reminderSheet(cid, keepUpi) {
+  if (!keepUpi) sheetUpi = null;
+  const c = S.customers.find(x => x.id === cid), u = (sheetUpi && sheetUpi.cid === cid) ? sheetUpi : upiFor(c), upis = S.settings.upis || [];
   openSheet(`<h3><svg class="ic"><use href="#i-chat"/></svg> Reminder to ${esc(c.name)}</h3>
     <label>Language</label>
     <div>
@@ -938,8 +961,15 @@ function reminderSheet(cid) {
         <button id="tnFirm" class="${tone === 'firm' ? 'act' : ''}" onclick="setTone('${cid}','firm')">Firm</button>
       </div>
     </div>
-    ${upis.length ? (upis.length > 1 ? `<label>Collect payment on</label><select onchange="setCustUpi('${cid}', this.value)">
-      ${upis.map(x => `<option value="${x.id}" ${u && u.id === x.id ? 'selected' : ''}>${esc(x.label)} · ${esc(x.vpa)}</option>`).join('')}</select>` : '') : `
+    ${upis.length || (u && u.temp) ? `<label>Collect payment on</label><select id="rUpi" onchange="pickSheetUpi('${cid}', this.value)">
+      ${upis.map(x => `<option value="${x.id}" ${u && u.id === x.id ? 'selected' : ''}>${esc(x.label)} · ${esc(x.vpa)}</option>`).join('')}
+      ${u && u.temp ? `<option value="__tmp" selected>This time · ${esc(u.vpa)}</option>` : ''}
+      <option value="__new">+ Another UPI ID…</option></select>
+      <div id="rUpiNew" style="display:none;margin-top:8px">
+        <div class="row"><input id="rUpiIn" placeholder="e.g. name@okaxis"><button class="btn small" onclick="useOtherUpi('${cid}')">Use</button></div>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:400;margin-top:6px"><input type="checkbox" id="rUpiSave" style="width:auto"> Also save to my UPI IDs</label>
+      </div>
+      <div class="hint">Changes this message only. ${esc(c.first || c.name)}'s usual UPI stays the same.</div>` : `
       <div style="background:var(--info-bg);border-radius:10px;padding:10px;margin-top:10px">
         <b style="font-size:14px">Add your UPI ID so customers can pay in one tap</b>
         <div class="row" style="margin-top:8px"><input id="qUpi" placeholder="e.g. shop@okaxis"><button class="btn small" onclick="addFirstUpi('${cid}')">Add</button></div>
